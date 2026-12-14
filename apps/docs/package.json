@@ -4,14 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run schema && vite",
     "stories": "node scripts/generate-stories.ts",
-    "build": "npm run stories && tsc --noEmit && vite build && npm run build-storybook",
+    "build": "npm run schema && npm run stories && tsc --noEmit && vite build && npm run build-storybook",
     "build:site": "vite build",
     "preview": "vite preview",
     "typecheck": "npm run stories && tsc --noEmit",
     "storybook": "npm run stories && storybook dev -p 6006 --no-open",
-    "build-storybook": "storybook build -o dist/storybook --quiet"
+    "build-storybook": "storybook build -o dist/storybook --quiet",
+    "schema": "node ../../packages/method/scripts/build-schema.ts --out public/schema/module-spec.json"
   },
   "dependencies": {
     "@hookform/resolvers": "^6.0.0",

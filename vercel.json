@@ -4,6 +4,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "apps/docs/dist",
   "rewrites": [
-    { "source": "/((?!storybook/|assets/|favicon\\.svg).*)", "destination": "/index.html" }
+    { "source": "/((?!storybook/|assets/|schema/|favicon\\.svg).*)", "destination": "/index.html" }
   ]
 }

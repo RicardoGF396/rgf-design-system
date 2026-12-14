@@ -87,25 +87,25 @@ body {
   .prose-docs section > h2 {
     @apply mt-14 mb-4 scroll-mt-24 font-heading text-xl font-semibold tracking-tight text-foreground;
   }
-  .prose-docs h3 {
+  .prose-docs h3:not(.not-prose, .not-prose *) {
     @apply mt-8 mb-2 scroll-mt-24 text-[0.95rem] font-semibold text-foreground;
   }
-  .prose-docs p {
+  .prose-docs p:not(.not-prose, .not-prose *) {
     @apply my-3 leading-7 text-muted-foreground;
   }
-  .prose-docs ul {
+  .prose-docs ul:not(.not-prose, .not-prose *) {
     @apply my-4 ml-5 list-disc space-y-2 text-muted-foreground marker:text-foreground/30;
   }
-  .prose-docs ol {
+  .prose-docs ol:not(.not-prose, .not-prose *) {
     @apply my-4 ml-5 list-decimal space-y-2 text-muted-foreground;
   }
-  .prose-docs li {
+  .prose-docs li:not(.not-prose, .not-prose *) {
     @apply leading-7;
   }
-  .prose-docs :not(pre) > code {
+  .prose-docs :not(pre) > code:not(.not-prose, .not-prose *) {
     @apply rounded-[0.3rem] border bg-site-subtle px-1.5 py-px font-mono text-[0.82em] text-foreground;
   }
-  .prose-docs a:not([data-slot]) {
+  .prose-docs a:not([data-slot]):not(.not-prose, .not-prose *) {
     @apply font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground;
   }
 }

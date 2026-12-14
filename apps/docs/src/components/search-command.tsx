@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { ArrowRight, Component, Search } from "lucide-react"
+import { ArrowRight, Component, Search, Workflow } from "lucide-react"
 import {
   CommandDialog,
   CommandEmpty,
@@ -14,6 +14,7 @@ import {
 } from "rgf-ds"
 
 import { categories, docs } from "../lib/docs-data"
+import { methodSteps } from "../lib/method"
 import { guides } from "../lib/nav"
 
 // Buscador global (⌘K): guías y componentes. Usa el CommandDialog del propio
@@ -61,6 +62,22 @@ export function SearchCommand({ className }: { className?: string }) {
         <CommandInput placeholder="Busca un componente o guía…" />
         <CommandList className="max-h-96">
           <CommandEmpty>Sin resultados.</CommandEmpty>
+          <CommandGroup heading="Method">
+            <CommandItem value="The RGF method" keywords={["method", "process", "overview"]} onSelect={() => go("/method")}>
+              <Workflow />
+              The RGF method
+              <ArrowRight className="ml-auto opacity-0 group-data-selected/command-item:opacity-60" />
+            </CommandItem>
+            {methodSteps
+              .filter((s) => s.to)
+              .map((s) => (
+                <CommandItem key={s.n} value={`${s.n}. ${s.title}`} keywords={[s.output, s.description]} onSelect={() => go(s.to!)}>
+                  <s.icon />
+                  {s.n}. {s.title}
+                  <ArrowRight className="ml-auto opacity-0 group-data-selected/command-item:opacity-60" />
+                </CommandItem>
+              ))}
+          </CommandGroup>
           <CommandGroup heading="Guías">
             {guides.map((g) => (
               <CommandItem key={g.to} value={g.label} keywords={[g.description]} onSelect={() => go(g.to)}>

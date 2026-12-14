@@ -1,0 +1,173 @@
+{
+  "$schema": "https://rgf-design-system.vercel.app/schema/module-spec.json",
+  "id": "orders",
+  "name": "Customer orders",
+  "version": "0.1.0",
+  "status": "approved",
+  "owner": "Operations",
+  "problem": {
+    "doc": "problem.md",
+    "summary": "Orders live in a spreadsheet that the office copies by hand and drivers see on a printed list, so deliveries get duplicated or missed.",
+    "users": [
+      { "name": "Office staff", "need": "Capture an order fast while the customer is on the phone" },
+      { "name": "Drivers", "need": "Know what to deliver, where, and whether it is paid" },
+      { "name": "Owner", "need": "See pending and late orders at any time" }
+    ],
+    "metrics": [
+      { "name": "Time to capture an order", "baseline": "2–4 min", "target": "< 45 s" },
+      { "name": "Failed deliveries per week", "baseline": "~11", "target": "< 2" },
+      { "name": "Driver calls to the office", "baseline": "~25 / day", "target": "< 5 / day" }
+    ]
+  },
+  "solution": {
+    "doc": "solution.md",
+    "summary": "A shared order list with clear status and payment state, filled in by the office and used by drivers on their phones.",
+    "outOfScope": ["Customer-facing ordering", "Route optimization", "Online payments"]
+  },
+  "entities": [
+    {
+      "name": "Customer",
+      "description": "A person or business that orders water.",
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "name", "type": "string", "label": "Name", "required": true },
+        { "name": "phone", "type": "string", "label": "Phone", "required": true },
+        { "name": "address", "type": "text", "label": "Address", "required": true }
+      ]
+    },
+    {
+      "name": "Order",
+      "description": "A delivery of one or more jugs to a customer on a given day.",
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "number", "type": "string", "label": "Order", "required": true, "description": "Human-readable, e.g. ORD-0142." },
+        { "name": "customer", "type": "reference", "to": "Customer", "label": "Customer", "required": true },
+        { "name": "jugs", "type": "number", "label": "Jugs", "required": true },
+        { "name": "total", "type": "money", "label": "Total", "required": true },
+        { "name": "paid", "type": "boolean", "label": "Paid" },
+        {
+          "name": "status",
+          "type": "enum",
+          "label": "Status",
+          "values": ["pending", "on-the-way", "delivered", "cancelled"],
+          "required": true
+        },
+        { "name": "deliveryDate", "type": "date", "label": "Delivery date", "required": true },
+        { "name": "notes", "type": "text", "label": "Notes" },
+        { "name": "createdAt", "type": "datetime", "label": "Created" }
+      ]
+    }
+  ],
+  "permissions": [
+    { "id": "orders:create", "description": "Capture new orders (office staff)." },
+    { "id": "orders:deliver", "description": "Mark orders as on the way or delivered (drivers)." },
+    { "id": "orders:cancel", "description": "Cancel an order (office staff, owner)." }
+  ],
+  "screens": [
+    {
+      "id": "order-list",
+      "title": "Orders",
+      "route": "/orders",
+      "pattern": "data-table",
+      "purpose": "See every order for a period and find the ones that need action.",
+      "entity": "Order",
+      "columns": ["number", "customer", "jugs", "total", "paid", "status", "deliveryDate"],
+      "filters": ["status", "deliveryDate", "paid"],
+      "actions": [{ "id": "new-order", "label": "New order", "kind": "primary", "permission": "orders:create" }],
+      "states": {
+        "empty": "No orders for this period yet. 'New order' is the main call to action.",
+        "loading": "Table skeleton with the column headers already visible.",
+        "error": "The list could not load. Show a retry button; keep the filters."
+      },
+      "components": ["DataTableShell", "StatusPill", "PageActions", "Button"]
+    },
+    {
+      "id": "order-new",
+      "title": "New order",
+      "route": "/orders/new",
+      "pattern": "form",
+      "purpose": "Capture an order in under 45 seconds while on the phone.",
+      "entity": "Order",
+      "columns": ["customer", "jugs", "deliveryDate", "paid", "notes"],
+      "actions": [
+        { "id": "save", "label": "Save order", "kind": "primary", "permission": "orders:create" },
+        { "id": "cancel-form", "label": "Cancel", "kind": "secondary" }
+      ],
+      "states": {
+        "empty": "Delivery date defaults to today; jugs defaults to 1.",
+        "error": "Inline errors under each field; the form keeps what was typed."
+      },
+      "components": ["Sheet", "Field", "Input", "Select", "DatePicker", "Textarea", "Button"]
+    },
+    {
+      "id": "order-detail",
+      "title": "Order",
+      "route": "/orders/:id",
+      "pattern": "detail",
+      "purpose": "Check an order and move it to its next status.",
+      "entity": "Order",
+      "columns": ["number", "customer", "jugs", "total", "paid", "status", "deliveryDate", "notes"],
+      "actions": [
+        { "id": "mark-delivered", "label": "Mark delivered", "kind": "primary", "permission": "orders:deliver" },
+        { "id": "cancel-order", "label": "Cancel order", "kind": "destructive", "permission": "orders:cancel", "confirm": true }
+      ],
+      "states": {
+        "empty": "Not applicable: the order always exists when this screen opens.",
+        "error": "Order not found or could not load. Link back to the list."
+      },
+      "components": ["Card", "Item", "StatusPill", "Button", "AlertDialog"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "kind": "functional",
+      "priority": "must",
+      "statement": "Office staff can create an order with customer, jugs, delivery date and payment state.",
+      "acceptance": [
+        "Given an existing customer, when I fill the required fields and save, then the order appears in the list as Pending.",
+        "Given a missing required field, when I try to save, then I see which field is missing and nothing is lost."
+      ],
+      "screens": ["order-new", "order-list"]
+    },
+    {
+      "id": "REQ-002",
+      "kind": "functional",
+      "priority": "must",
+      "statement": "Anyone can see the orders for a period and filter them by status and payment.",
+      "acceptance": [
+        "Given orders for several days, when I choose 'Today', then I only see orders with today's delivery date.",
+        "Given the filter 'Pending', when I open the list, then delivered and cancelled orders are hidden."
+      ],
+      "screens": ["order-list"]
+    },
+    {
+      "id": "REQ-003",
+      "kind": "functional",
+      "priority": "must",
+      "statement": "Drivers can mark an order as delivered.",
+      "acceptance": ["Given a pending order, when a driver presses 'Mark delivered', then its status changes for everyone within 5 seconds."],
+      "screens": ["order-detail"]
+    },
+    {
+      "id": "REQ-004",
+      "kind": "functional",
+      "priority": "should",
+      "statement": "Office staff can cancel an order after confirming.",
+      "acceptance": [
+        "Given a pending order, when I press 'Cancel order', then I am asked to confirm.",
+        "Given I confirm, then the order stays in the list with status Cancelled."
+      ],
+      "screens": ["order-detail"]
+    },
+    {
+      "id": "REQ-005",
+      "kind": "non-functional",
+      "priority": "must",
+      "statement": "The order list loads in under 3 seconds on a 3G connection.",
+      "acceptance": ["Given a throttled 3G connection and 200 orders, when I open the list, then it is usable in under 3 s."],
+      "screens": ["order-list"]
+    }
+  ],
+  "openQuestions": []
+}

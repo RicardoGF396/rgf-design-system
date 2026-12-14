@@ -9,6 +9,7 @@ import { TokensPage } from "./pages/tokens"
 import { ComponentPage } from "./pages/component"
 import { ComponentsIndexPage } from "./pages/components-index"
 import { ChangelogPage } from "./pages/changelog"
+import { MethodOverviewPage, MethodProblemPage, MethodRequirementsPage, MethodSolutionPage } from "./pages/method"
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -30,6 +31,10 @@ export function App() {
           <Route path="/docs/temas" element={<ThemingPage />} />
           <Route path="/docs/tokens" element={<TokensPage />} />
           <Route path="/docs/novedades" element={<ChangelogPage />} />
+          <Route path="/method" element={<MethodOverviewPage />} />
+          <Route path="/method/problem" element={<MethodProblemPage />} />
+          <Route path="/method/solution" element={<MethodSolutionPage />} />
+          <Route path="/method/requirements" element={<MethodRequirementsPage />} />
           <Route path="/componentes" element={<ComponentsIndexPage />} />
           <Route path="/componentes/:slug" element={<ComponentPage />} />
         </Route>

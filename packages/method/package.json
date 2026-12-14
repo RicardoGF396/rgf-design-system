@@ -1,0 +1,55 @@
+{
+  "name": "rgf-method",
+  "version": "0.1.0",
+  "description": "The RGF method: templates, a module spec format and a CLI to go from problem to requirements before building with rgf-ds.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "rgf-method": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema.json": "./schema/module-spec.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "templates",
+    "examples",
+    "README.md"
+  ],
+  "keywords": [
+    "rgf-ds",
+    "design-system",
+    "requirements",
+    "product-discovery",
+    "spec",
+    "agents"
+  ],
+  "scripts": {
+    "schema": "node scripts/build-schema.ts",
+    "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/build-schema.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "validate:example": "node src/cli.ts validate examples/orders/module.spec.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "~6.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RicardoGF396/rgf-design-system.git",
+    "directory": "packages/method"
+  },
+  "homepage": "https://rgf-design-system.vercel.app/method"
+}

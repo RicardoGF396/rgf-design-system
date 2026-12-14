@@ -1,0 +1,60 @@
+{
+  "$schema": "https://rgf-design-system.vercel.app/schema/module-spec.json",
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "0.1.0",
+  "status": "draft",
+  "owner": "TODO",
+  "problem": {
+    "doc": "problem.md",
+    "summary": "TODO: the problem in one sentence, without naming a feature.",
+    "users": [{ "name": "TODO", "need": "TODO" }],
+    "metrics": [{ "name": "TODO", "baseline": "TODO", "target": "TODO" }]
+  },
+  "solution": {
+    "doc": "solution.md",
+    "summary": "TODO: the chosen solution in one sentence.",
+    "outOfScope": []
+  },
+  "entities": [
+    {
+      "name": "Item",
+      "description": "TODO: what this record represents.",
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "name", "type": "string", "label": "Name", "required": true },
+        { "name": "createdAt", "type": "datetime", "label": "Created" }
+      ]
+    }
+  ],
+  "permissions": [],
+  "screens": [
+    {
+      "id": "item-list",
+      "title": "TODO",
+      "route": "/{{id}}",
+      "pattern": "data-table",
+      "purpose": "TODO: what the user comes here to do.",
+      "entity": "Item",
+      "columns": ["name", "createdAt"],
+      "filters": [],
+      "actions": [],
+      "states": {
+        "empty": "TODO: what the user sees before there is any data.",
+        "error": "TODO: what the user sees and can do when loading fails."
+      },
+      "components": ["DataTableShell"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "kind": "functional",
+      "priority": "must",
+      "statement": "TODO: The user can…",
+      "acceptance": ["Given TODO, when TODO, then TODO."],
+      "screens": ["item-list"]
+    }
+  ],
+  "openQuestions": []
+}

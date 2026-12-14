@@ -17,6 +17,7 @@ export function Logo() {
 }
 
 const nav = [
+  { to: "/method", label: "Method", match: "/method" },
   { to: "/docs/instalacion", label: "Documentación", match: "/docs" },
   { to: "/componentes", label: "Componentes", match: "/componentes" },
 ]

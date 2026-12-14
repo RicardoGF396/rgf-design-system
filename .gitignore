@@ -10,3 +10,7 @@ storybook-static
 .codegraph
 # Historias de Storybook generadas desde src/examples (npm run stories)
 apps/docs/src/stories/components
+
+# Generated from packages/method (npm run schema)
+apps/docs/public/schema
+packages/method/schema

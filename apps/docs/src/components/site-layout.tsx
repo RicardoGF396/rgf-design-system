@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, cn } from "rgf-ds"
 
 import { categories, docs } from "../lib/docs-data"
+import { methodNav } from "../lib/method"
 import { guides } from "../lib/nav"
 import { Logo, SiteHeader } from "./site-header"
 
@@ -15,6 +16,16 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 function SideNav() {
   return (
     <nav className="space-y-7 pb-12">
+      <div>
+        <p className="eyebrow mb-2.5">Method</p>
+        <div className="border-l">
+          {methodNav.map((m) => (
+            <NavLink key={m.to} to={m.to} end className={linkClass}>
+              {m.label}
+            </NavLink>
+          ))}
+        </div>
+      </div>
       <div>
         <p className="eyebrow mb-2.5">Empezar</p>
         <div className="border-l">
