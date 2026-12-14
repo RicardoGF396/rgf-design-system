@@ -59,6 +59,16 @@ export * from "./providers/font-size-provider"
 export * from "./providers/nav-color-provider"
 export * from "./providers/theme-provider"
 
+// Locale of the built-in text (English by default, Spanish built in)
+export {
+  LocaleProvider,
+  useLocale,
+  locales,
+  type LocaleName,
+  type Messages,
+  type MessageOverrides,
+} from "./lib/locale"
+
 // Hooks y utilidades
 export * from "./hooks/use-mobile"
 export * from "./hooks/use-persistent-state"

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom"
 
 import { cn } from "../lib/cn"
 import { CircleCheckIcon, InfoIcon, LoaderIcon, OctagonXIcon, TriangleAlertIcon, XIcon } from "../icons"
+import { useLocale } from "../lib/locale"
 
 // ── Avisos efímeros (toasts) ───────────────────────────────────────────────
 //
@@ -161,8 +162,9 @@ function Toaster({
   expand = false,
   gap = 14,
   className,
-  label = "Notificaciones",
+  label,
 }: ToasterProps) {
+  const msg = useLocale()
   const list = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
   const [mounted, setMounted] = React.useState(false)
   const [hovered, setHovered] = React.useState(false)
@@ -209,7 +211,7 @@ function Toaster({
   const frontHeight = visible[0] ? (heights[visible[0].id] ?? 0) : 0
 
   return createPortal(
-    <section aria-label={`${label} (alt+T)`} data-slot="toaster">
+    <section aria-label={`${label ?? msg.toast.region} (alt+T)`} data-slot="toaster">
       <ol
         ref={listRef}
         tabIndex={-1}
@@ -280,6 +282,7 @@ function ToastItem({
   closeButton: boolean
   onHeight: (id: ToastId, height: number) => void
 }) {
+  const msg = useLocale()
   const contentRef = React.useRef<HTMLDivElement>(null)
   const [entered, setEntered] = React.useState(false)
   const [swipe, setSwipe] = React.useState(0)
@@ -446,7 +449,7 @@ function ToastItem({
         {closeButton && dismissible && (
           <button
             type="button"
-            aria-label="Cerrar aviso"
+            aria-label={msg.toast.close}
             onClick={close}
             className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity group-hover/toast:opacity-100 hover:bg-muted hover:text-foreground focus-visible:opacity-100 [&_svg]:size-3"
           >

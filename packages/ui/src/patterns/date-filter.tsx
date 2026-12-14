@@ -14,6 +14,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "../components/popover"
+import { useLocale } from "../lib/locale"
 
 // Valor de `period` cuando el filtro es un rango elegido en el calendario.
 export const CUSTOM_PERIOD = "personalizado"
@@ -21,8 +22,8 @@ export const CUSTOM_PERIOD = "personalizado"
 const EMPTY_RANGE: DateRangeValue = { from: null, to: null }
 
 type DateFilterProps = {
-  /** Periodos predefinidos (clave → etiqueta), p. ej. hoy / 7d / 30d / mes. */
-  items: Record<string, string>
+  /** Preset periods (key → label). Defaults to the standard periods in the active locale. */
+  items?: Record<string, string>
   /** Clave del periodo activo, CUSTOM_PERIOD, o null = sin filtro de fecha. */
   period: string | null
   onPeriodChange: (period: string | null) => void
@@ -37,7 +38,7 @@ type DateFilterProps = {
 // estado). Al abrirlo: periodos predefinidos, calendario para un rango propio
 // y "Quitar filtro". Presentacional: el estado lo maneja quien lo usa.
 export function DateFilter({
-  items,
+  items: itemsProp,
   period,
   onPeriodChange,
   range = EMPTY_RANGE,
@@ -45,14 +46,16 @@ export function DateFilter({
   className,
 }: DateFilterProps) {
   const isMobile = useIsMobile()
+  const msg = useLocale()
+  const items: Record<string, string> = itemsProp ?? msg.period
   const [open, setOpen] = useState(false)
 
   const active = period != null
   const label =
     period == null
-      ? "Sin filtro de fecha"
+      ? msg.dateFilter.none
       : period === CUSTOM_PERIOD
-        ? (dateRangeLabel(range) ?? "Elige un rango")
+        ? (dateRangeLabel(range, msg) ?? msg.dateFilter.pickRange)
         : (items[period] ?? period)
 
   const pickPreset = (key: string) => {
@@ -80,9 +83,9 @@ export function DateFilter({
             variant="ghost"
             size="icon-sm"
             aria-label={
-              active ? `Filtro de fecha: ${label}` : "Filtrar por fecha"
+              active ? msg.dateFilter.active(label) : msg.dateFilter.filterByDate
             }
-            title={active ? label : "Filtrar por fecha"}
+            title={active ? label : msg.dateFilter.filterByDate}
             className={cn("relative", className)}
           />
         }
@@ -135,7 +138,7 @@ export function DateFilter({
             {label}
           </span>
           <Button variant="ghost" size="sm" disabled={!active} onClick={clear}>
-            Quitar filtro
+            {msg.dateFilter.clear}
           </Button>
         </div>
       </PopoverContent>

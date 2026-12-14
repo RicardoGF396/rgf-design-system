@@ -3,11 +3,13 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "../lib/cn"
 import { ChevronRightIcon, MoreHorizontalIcon } from "../icons"
+import { useLocale } from "../lib/locale"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+  const msg = useLocale()
   return (
     <nav
-      aria-label="breadcrumb"
+      aria-label={msg.common.breadcrumb}
       data-slot="breadcrumb"
       className={cn(className)}
       {...props}
@@ -95,6 +97,7 @@ function BreadcrumbEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+  const msg = useLocale()
   return (
     <span
       data-slot="breadcrumb-ellipsis"
@@ -108,7 +111,7 @@ function BreadcrumbEllipsis({
     >
       <MoreHorizontalIcon
       />
-      <span className="sr-only">More</span>
+      <span className="sr-only">{msg.common.more}</span>
     </span>
   )
 }

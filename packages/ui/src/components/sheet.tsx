@@ -4,6 +4,7 @@ import { cn } from "../lib/cn"
 
 import { Button } from "./button"
 import { XIcon } from "../icons"
+import { useLocale } from "../lib/locale"
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
@@ -44,6 +45,7 @@ function SheetContent({
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
+  const msg = useLocale()
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -70,7 +72,7 @@ function SheetContent({
           >
             <XIcon
             />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{msg.common.close}</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>

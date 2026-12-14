@@ -9,21 +9,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/select"
+import { en, useLocale } from "../lib/locale"
 
-// Opciones de periodo estándar, compartidas por todos los filtros por fecha.
-// En DataTableShell las pinta DateFilter (ícono en la barra de la tabla); las
-// páginas hechas a mano usan el PeriodFilter de abajo (ver docs/PAGES.md).
-export const periodItems: Record<string, string> = {
-  hoy: "Hoy",
-  "7d": "Últimos 7 días",
-  "30d": "Últimos 30 días",
-  mes: "Este mes",
+// Standard period options, shared by every date filter. Keys are stable
+// (hoy / 7d / 30d / mes); labels follow the active locale.
+// In DataTableShell they are rendered by DateFilter (calendar icon in the
+// table bar); hand-made pages use the PeriodFilter below.
+
+/** Standard periods with English labels. Prefer `usePeriodItems()` to follow the locale. */
+export const periodItems: Record<string, string> = { ...en.period }
+
+/** Standard periods (key → label) in the active locale. */
+export function usePeriodItems(): Record<string, string> {
+  return useLocale().period
 }
 
 export function PeriodFilter({
   value,
   onValueChange,
-  items = periodItems,
+  items,
   className,
 }: {
   value: string
@@ -31,6 +35,8 @@ export function PeriodFilter({
   items?: Record<string, string>
   className?: string
 }) {
+  const localized = usePeriodItems()
+  items ??= localized
   const keys = Object.keys(items)
   return (
     <Select

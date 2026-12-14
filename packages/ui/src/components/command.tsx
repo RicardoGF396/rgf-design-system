@@ -6,6 +6,7 @@ import { cn } from "../lib/cn"
 import { CheckIcon, SearchIcon } from "../icons"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./dialog"
 import { InputGroup, InputGroupAddon } from "./input-group"
+import { useLocale } from "../lib/locale"
 
 // ── Command: lista filtrable con navegación por teclado ─────────────────────
 //
@@ -343,8 +344,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Paleta de comandos",
-  description = "Busca un comando para ejecutar…",
+  title,
+  description,
   children,
   className,
   showCloseButton = false,
@@ -359,6 +360,7 @@ function CommandDialog({
   commandProps?: CommandProps
   children: React.ReactNode
 }) {
+  const msg = useLocale()
   return (
     <Dialog {...props}>
       <DialogContent
@@ -367,8 +369,8 @@ function CommandDialog({
       >
         {/* El título vive dentro del popup para que el diálogo quede etiquetado. */}
         <DialogHeader className="sr-only">
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+          <DialogTitle>{title ?? msg.command.title}</DialogTitle>
+          <DialogDescription>{description ?? msg.command.description}</DialogDescription>
         </DialogHeader>
         <Command {...commandProps}>{children}</Command>
       </DialogContent>
@@ -431,11 +433,12 @@ function CommandInput({
 
 function CommandList({ className, children, ...props }: React.ComponentProps<"div">) {
   const { listId, label } = useCommand()
+  const msg = useLocale()
   return (
     <div
       id={listId}
       role="listbox"
-      aria-label={label ?? "Sugerencias"}
+      aria-label={label ?? msg.command.listLabel}
       data-slot="command-list"
       className={cn(
         "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",

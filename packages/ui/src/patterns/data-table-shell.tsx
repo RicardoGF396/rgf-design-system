@@ -5,7 +5,7 @@ import { tableStorageKey } from "../lib/table-storage"
 import { cn } from "../lib/cn"
 import { usePersistentState } from "../hooks/use-persistent-state"
 import { DateFilter } from "./date-filter"
-import { periodItems as periodItemsDefault } from "./period-filter"
+import { usePeriodItems } from "./period-filter"
 import { Sparkline } from "./sparkline"
 import { Button } from "../components/button"
 import { Card } from "../components/card"
@@ -43,6 +43,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "../components/tooltip"
+import { useLocale } from "../lib/locale"
 
 export type DataTableMetric = {
   label: string
@@ -65,14 +66,14 @@ export type SortState = { key: string; dir: "asc" | "desc" }
 // Sort key used for the fixed primary column.
 const PRIMARY_SORT_KEY = "__primary__"
 
-// Compare two sort values: nulls last; numbers numerically; strings with
-// Spanish locale and natural numbering (so "2\"" sorts before "10\"").
-function compareValues(a: string | number | null, b: string | number | null) {
+// Compare two sort values: nulls last; numbers numerically; strings with the
+// active locale and natural numbering (so "2\"" sorts before "10\"").
+function compareValues(a: string | number | null, b: string | number | null, code: string) {
   if (a == null && b == null) return 0
   if (a == null) return 1
   if (b == null) return -1
   if (typeof a === "number" && typeof b === "number") return a - b
-  return String(a).localeCompare(String(b), "es", { numeric: true })
+  return String(a).localeCompare(String(b), code, { numeric: true })
 }
 
 type DataTableShellProps<T> = {
@@ -143,7 +144,7 @@ const PAGE_SIZES: Record<string, string> = {
 // paginación con filas por página. Ver docs/PAGES.md.
 export function DataTableShell<T>({
   metrics,
-  periodItems = periodItemsDefault,
+  periodItems: periodItemsProp,
   defaultPeriod,
   period: controlledPeriod,
   onPeriodChange,
@@ -154,7 +155,7 @@ export function DataTableShell<T>({
   filterGroups,
   matchesFilter,
   matchesSearch,
-  searchPlaceholder = "Buscar y filtrar",
+  searchPlaceholder,
   primaryHeader,
   primaryHeadClass = "min-w-32",
   primaryCell,
@@ -171,6 +172,9 @@ export function DataTableShell<T>({
   mobileCard,
   mobileCardClassName,
 }: DataTableShellProps<T>) {
+  const msg = useLocale()
+  const localizedPeriods = usePeriodItems()
+  const periodItems = periodItemsProp ?? localizedPeriods
   const filterKeys = Object.keys(filterItems)
   // Opciones del select: sueltas primero y luego cada grupo con su título.
   const groupedKeys = new Set(filterGroups?.flatMap((group) => group.keys))
@@ -237,7 +241,7 @@ export function DataTableShell<T>({
       if (va == null && vb == null) return 0
       if (va == null) return 1
       if (vb == null) return -1
-      return dir * compareValues(va, vb)
+      return dir * compareValues(va, vb, msg.code)
     })
   }, [filtered, sort, columns, primarySort])
 
@@ -334,7 +338,7 @@ export function DataTableShell<T>({
               }}
             >
               <SelectTrigger
-                aria-label="Filtrar"
+                aria-label={msg.dataTable.filter}
                 className="relative h-11 w-auto gap-0 border-0 bg-transparent px-2.5 shadow-none focus-visible:ring-0 [&>svg:last-child]:hidden dark:bg-transparent"
               >
                 {/* Sin filtro, solo el ícono. */}
@@ -369,7 +373,7 @@ export function DataTableShell<T>({
           <div className="flex min-w-0 flex-1 items-center gap-2 px-3">
             <Search className="size-4 shrink-0 text-muted-foreground" />
             <Input
-              placeholder={searchPlaceholder}
+              placeholder={searchPlaceholder ?? msg.dataTable.search}
               className="h-11 flex-1 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
               value={search}
               onChange={(event) => {
@@ -404,7 +408,7 @@ export function DataTableShell<T>({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    aria-label="Configurar columnas"
+                    aria-label={msg.dataTable.configureColumns}
                   />
                 }
               >
@@ -412,7 +416,7 @@ export function DataTableShell<T>({
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Columnas</DropdownMenuLabel>
+                  <DropdownMenuLabel>{msg.dataTable.columns}</DropdownMenuLabel>
                   {columns.map((col) => (
                     <DropdownMenuCheckboxItem
                       key={col.key}
@@ -445,9 +449,9 @@ export function DataTableShell<T>({
               <div className="col-span-full">
                 <Empty>
                   <EmptyHeader>
-                    <EmptyTitle>Sin resultados</EmptyTitle>
+                    <EmptyTitle>{msg.dataTable.noResults}</EmptyTitle>
                     <EmptyDescription>
-                      No hay {entityPlural} que coincidan con tu búsqueda.
+                      {msg.dataTable.noMatches(entityPlural)}
                     </EmptyDescription>
                   </EmptyHeader>
                 </Empty>
@@ -485,7 +489,7 @@ export function DataTableShell<T>({
                 <Checkbox
                   checked={allPageSelected}
                   onCheckedChange={toggleAll}
-                  aria-label="Seleccionar todos"
+                  aria-label={msg.dataTable.selectAll}
                 />
               </TableHead>
               <TableHead className={primaryHeadClass}>
@@ -527,9 +531,9 @@ export function DataTableShell<T>({
                 <TableCell colSpan={colSpan}>
                   <Empty>
                     <EmptyHeader>
-                      <EmptyTitle>Sin resultados</EmptyTitle>
+                      <EmptyTitle>{msg.dataTable.noResults}</EmptyTitle>
                       <EmptyDescription>
-                        No hay {entityPlural} que coincidan con tu búsqueda.
+                        {msg.dataTable.noMatches(entityPlural)}
                         Intenta con otros filtros.
                       </EmptyDescription>
                     </EmptyHeader>
@@ -554,7 +558,7 @@ export function DataTableShell<T>({
                       <Checkbox
                         checked={selected.has(id)}
                         onCheckedChange={() => toggleRow(id)}
-                        aria-label={`Seleccionar ${id}`}
+                        aria-label={msg.dataTable.selectRow(id)}
                       />
                     </TableCell>
                     <TableCell>{primaryCell(row)}</TableCell>
@@ -571,7 +575,7 @@ export function DataTableShell<T>({
                               <Button
                                 variant="ghost"
                                 size="icon-sm"
-                                aria-label="Acciones"
+                                aria-label={msg.dataTable.rowActions}
                               />
                             }
                           >
@@ -596,15 +600,15 @@ export function DataTableShell<T>({
         <div className="flex shrink-0 items-center justify-between gap-4 rounded-b-xl border-t bg-table-header px-4 py-2.5 text-sm text-muted-foreground">
           <span className="truncate">
             <span className="md:hidden">
-              {filtered.length} {entityPlural}
+              {msg.dataTable.count(filtered.length, entityPlural)}
             </span>
             <span className="hidden md:inline">
-              {selected.size} de {filtered.length} {entityPlural} seleccionados
+              {msg.dataTable.selected(selected.size, filtered.length, entityPlural)}
             </span>
           </span>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <span className="hidden sm:inline">Filas por página</span>
+              <span className="hidden sm:inline">{msg.dataTable.rowsPerPage}</span>
               <Select
                 items={PAGE_SIZES}
                 value={String(pageSize)}
@@ -628,13 +632,13 @@ export function DataTableShell<T>({
               </Select>
             </div>
             <span className="hidden whitespace-nowrap sm:inline">
-              Página {currentPage} de {totalPages}
+              {msg.dataTable.pageOf(currentPage, totalPages)}
             </span>
             <div className="flex items-center gap-1">
               <Button
                 variant="outline"
                 size="icon-sm"
-                aria-label="Página anterior"
+                aria-label={msg.common.previousPage}
                 className="bg-card"
                 disabled={currentPage === 1}
                 onClick={() => setPage(currentPage - 1)}
@@ -644,7 +648,7 @@ export function DataTableShell<T>({
               <Button
                 variant="outline"
                 size="icon-sm"
-                aria-label="Página siguiente"
+                aria-label={msg.common.nextPage}
                 className="bg-card"
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(currentPage + 1)}

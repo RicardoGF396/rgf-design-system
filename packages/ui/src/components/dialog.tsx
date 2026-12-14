@@ -6,6 +6,7 @@ import { cn } from "../lib/cn"
 
 import { Button } from "./button"
 import { XIcon } from "../icons"
+import { useLocale } from "../lib/locale"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
@@ -47,6 +48,7 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
 }) {
+  const msg = useLocale()
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -72,7 +74,7 @@ function DialogContent({
           >
             <XIcon
             />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{msg.common.close}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>

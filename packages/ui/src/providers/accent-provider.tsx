@@ -1,16 +1,17 @@
 import * as React from "react"
 
 import { safeGet, safeSet } from "../lib/storage"
+import { en } from "../lib/locale"
 
 // Acentos disponibles. "neutral" es el por defecto (sin data-accent).
 export const ACCENTS = [
-  { value: "neutral", label: "Neutral", swatch: "oklch(0.45 0 0)" },
-  { value: "azul", label: "Azul", swatch: "oklch(0.546 0.2 262)" },
-  { value: "verde", label: "Verde", swatch: "oklch(0.52 0.15 150)" },
-  { value: "violeta", label: "Violeta", swatch: "oklch(0.51 0.23 277)" },
-  { value: "rosa", label: "Rosa", swatch: "oklch(0.58 0.22 15)" },
-  { value: "naranja", label: "Naranja", swatch: "oklch(0.65 0.18 50)" },
-  { value: "ambar", label: "Ámbar", swatch: "oklch(0.76 0.16 85)" },
+  { value: "neutral", label: en.accents["neutral"], swatch: "oklch(0.45 0 0)" },
+  { value: "azul", label: en.accents["azul"], swatch: "oklch(0.546 0.2 262)" },
+  { value: "verde", label: en.accents["verde"], swatch: "oklch(0.52 0.15 150)" },
+  { value: "violeta", label: en.accents["violeta"], swatch: "oklch(0.51 0.23 277)" },
+  { value: "rosa", label: en.accents["rosa"], swatch: "oklch(0.58 0.22 15)" },
+  { value: "naranja", label: en.accents["naranja"], swatch: "oklch(0.65 0.18 50)" },
+  { value: "ambar", label: en.accents["ambar"], swatch: "oklch(0.76 0.16 85)" },
 ] as const
 
 export type Accent = (typeof ACCENTS)[number]["value"]

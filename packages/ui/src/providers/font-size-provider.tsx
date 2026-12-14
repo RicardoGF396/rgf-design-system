@@ -1,15 +1,16 @@
 import * as React from "react"
 
 import { safeGet, safeSet } from "../lib/storage"
+import { en } from "../lib/locale"
 
 // Tamaños de texto disponibles. "base" es el por defecto (100%); los otros dos
 // agrandan toda la interfaz para quienes necesitan verla más grande.
 // El escalado se aplica sobre el tamaño de fuente de la raíz: como todo el
 // panel usa unidades rem, texto, espaciados y controles crecen en proporción.
 export const FONT_SIZES = [
-  { value: "base", label: "Normal", scale: 1 },
-  { value: "grande", label: "Grande", scale: 1.15 },
-  { value: "xl", label: "Más grande", scale: 1.3 },
+  { value: "base", label: en.fontSizes["base"], scale: 1 },
+  { value: "grande", label: en.fontSizes["grande"], scale: 1.15 },
+  { value: "xl", label: en.fontSizes["xl"], scale: 1.3 },
 ] as const
 
 export type FontSize = (typeof FONT_SIZES)[number]["value"]

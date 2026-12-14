@@ -1,14 +1,14 @@
 import { useState } from "react"
 import { CalendarIcon } from "../icons"
 import { type DateRange } from "react-day-picker"
-import { es } from "react-day-picker/locale"
 
-import { formatShortDate, toISODay } from "../lib/dates"
+import { toISODay } from "../lib/dates"
 import { cn } from "../lib/cn"
 import { useIsMobile } from "../hooks/use-mobile"
 import { Button } from "./button"
 import { Calendar } from "./calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
+import { en, useLocale, type Messages } from "../lib/locale"
 
 // Rango de fechas como strings yyyy-mm-dd (encaja con los campos de la base).
 export type DateRangeValue = { from: string | null; to: string | null }
@@ -20,21 +20,6 @@ function toDate(value: string | null): Date | undefined {
   return Number.isNaN(d.getTime()) ? undefined : d
 }
 
-const fmt = (d: Date) => formatShortDate(d)
-
-// Etiqueta corta de un rango completo: no repite lo que ambos extremos
-// comparten.
-// "3 – 11 nov 2026" · "28 nov – 5 dic 2026" · "20 dic 2026 – 4 ene 2027".
-function formatDateRange(from: Date, to: Date): string {
-  if (from.getTime() === to.getTime()) return fmt(from)
-  if (from.getFullYear() !== to.getFullYear()) return `${fmt(from)} – ${fmt(to)}`
-  const start =
-    from.getMonth() === to.getMonth()
-      ? formatShortDate(from, "day")
-      : formatShortDate(from, "day-month")
-  return `${start} – ${fmt(to)}`
-}
-
 type DateRangePickerProps = {
   id?: string
   value: DateRangeValue
@@ -44,12 +29,13 @@ type DateRangePickerProps = {
   size?: React.ComponentProps<typeof Button>["size"]
 }
 
-// Etiqueta de un DateRangeValue: rango completo, solo inicio, o null si vacío.
-export function dateRangeLabel(value: DateRangeValue): string | null {
+/** Label of a DateRangeValue: full range, start only, or null when empty.
+ *  Pass the active locale (`useLocale()`) to format it; English by default. */
+export function dateRangeLabel(value: DateRangeValue, messages: Messages = en): string | null {
   const from = toDate(value.from)
   const to = toDate(value.to)
-  if (from && to) return formatDateRange(from, to)
-  if (from) return `${fmt(from)} – elige el final`
+  if (from && to) return messages.formatRange(from, to)
+  if (from) return `${messages.formatDate(from)} – ${messages.dateRangePicker.pickEnd}`
   return null
 }
 
@@ -99,7 +85,6 @@ export function RangeCalendar({
       mode="range"
       selected={range}
       defaultMonth={range?.from}
-      locale={es}
       numberOfMonths={numberOfMonths}
       className={className}
       onSelect={(_, day) => handleDayPick(day)}
@@ -113,13 +98,14 @@ export function DateRangePicker({
   id,
   value,
   onChange,
-  placeholder = "Elegir fechas",
+  placeholder,
   className,
   size = "sm",
 }: DateRangePickerProps) {
+  const msg = useLocale()
   const isMobile = useIsMobile()
   const [open, setOpen] = useState(false)
-  const label = dateRangeLabel(value) ?? placeholder
+  const label = dateRangeLabel(value, msg) ?? placeholder ?? msg.dateRangePicker.placeholder
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

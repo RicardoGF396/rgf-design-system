@@ -1,17 +1,18 @@
 import * as React from "react"
 
 import { safeGet, safeSet } from "../lib/storage"
+import { en } from "../lib/locale"
 
 // Color de la barra de navegación (sidebar). "oscuro" es el por defecto
 // (sin data-nav). Cada proyecto/cliente puede designar el suyo desde
 // Configuración o fijándolo por código con data-nav en <html>.
 export const NAV_COLORS = [
-  { value: "oscuro", label: "Oscuro", swatch: "oklch(0.17 0 0)" },
-  { value: "pizarra", label: "Pizarra", swatch: "oklch(0.24 0.02 250)" },
-  { value: "azul", label: "Azul", swatch: "oklch(0.27 0.06 255)" },
-  { value: "verde", label: "Verde", swatch: "oklch(0.26 0.05 160)" },
-  { value: "violeta", label: "Violeta", swatch: "oklch(0.26 0.07 285)" },
-  { value: "vino", label: "Vino", swatch: "oklch(0.27 0.07 20)" },
+  { value: "oscuro", label: en.navColors["oscuro"], swatch: "oklch(0.17 0 0)" },
+  { value: "pizarra", label: en.navColors["pizarra"], swatch: "oklch(0.24 0.02 250)" },
+  { value: "azul", label: en.navColors["azul"], swatch: "oklch(0.27 0.06 255)" },
+  { value: "verde", label: en.navColors["verde"], swatch: "oklch(0.26 0.05 160)" },
+  { value: "violeta", label: en.navColors["violeta"], swatch: "oklch(0.26 0.07 285)" },
+  { value: "vino", label: en.navColors["vino"], swatch: "oklch(0.27 0.07 20)" },
 ] as const
 
 export type NavColor = (typeof NAV_COLORS)[number]["value"]

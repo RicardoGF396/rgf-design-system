@@ -6,6 +6,7 @@ import { HomePage } from "./pages/home"
 import { InstallationPage } from "./pages/installation"
 import { ThemingPage } from "./pages/theming"
 import { TokensPage } from "./pages/tokens"
+import { LocalizationPage } from "./pages/localization"
 import { ComponentPage } from "./pages/component"
 import { ComponentsIndexPage } from "./pages/components-index"
 import { ChangelogPage } from "./pages/changelog"
@@ -35,6 +36,7 @@ export function App() {
           <Route path="/docs" element={<Navigate to="/docs/installation" replace />} />
           <Route path="/docs/installation" element={<InstallationPage />} />
           <Route path="/docs/theming" element={<ThemingPage />} />
+          <Route path="/docs/localization" element={<LocalizationPage />} />
           <Route path="/docs/tokens" element={<TokensPage />} />
           <Route path="/docs/changelog" element={<ChangelogPage />} />
           <Route path="/method" element={<MethodOverviewPage />} />

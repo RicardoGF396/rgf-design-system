@@ -492,7 +492,7 @@ export const docs: DocEntry[] = [
       "Use `items` to pass other options (key → label).",
     ],
     examples: [["default", "Basic"]],
-    exports: ["PeriodFilter", "periodItems"],
+    exports: ["PeriodFilter", "usePeriodItems", "periodItems"],
   },
   {
     slug: "page-actions",

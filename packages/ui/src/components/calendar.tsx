@@ -11,6 +11,7 @@ import {
 
 import { Button, buttonVariants } from "./button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "../icons"
+import { useLocale } from "../lib/locale"
 
 function Calendar({
   className,
@@ -25,6 +26,7 @@ function Calendar({
 }: React.ComponentProps<typeof DayPicker> & {
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
 }) {
+  const msg = useLocale()
   const defaultClassNames = getDefaultClassNames()
 
   return (
@@ -37,10 +39,10 @@ function Calendar({
         className
       )}
       captionLayout={captionLayout}
-      locale={locale}
+      locale={locale ?? msg.dayPicker}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString(locale?.code, { month: "short" }),
+          date.toLocaleString((locale ?? msg.dayPicker).code, { month: "short" }),
         ...formatters,
       }}
       classNames={{

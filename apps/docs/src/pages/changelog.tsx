@@ -11,6 +11,24 @@ function Md({ text }: { text: string }) {
   return <>{parts.map((p, i) => (p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p))}</>
 }
 
+const v040 = [
+  "Localization: `LocaleProvider` sets the language of every built-in text (labels, aria-labels, placeholders), date formats and calendars. English by default, Spanish built in (`locale=\"es\"`), and any other language with a `Messages` object.",
+  "`useLocale()` gives your own screens the same messages and date formatters (`formatDate`, `formatRange`).",
+  "`usePeriodItems()` returns the standard periods in the active locale. `PeriodFilter` and `DateFilter` use it when you don't pass `items`.",
+  "DataTableShell sorts text with the active locale.",
+]
+
+const migration040 = `// Spanish apps: wrap the app once to keep every built-in text in Spanish.
+import { LocaleProvider } from "rgf-ds"
+
+<LocaleProvider locale="es">
+  <App />
+</LocaleProvider>
+
+// If you passed periodItems explicitly, drop it (or use usePeriodItems()):
+// the constant now has English labels.
+<DataTableShell /* periodItems={periodItems} */ … />`
+
 const v030 = [
   "Built-in toasts: `<Toaster />` and `toast()` no longer depend on sonner. They stack, expand on hover (or alt+T), pause their timers, dismiss with a swipe and support `toast.promise`.",
   "Built-in Command (no cmdk): filters and ranks by relevance, navigates with arrows, Home/End and Enter, with combobox and listbox ARIA roles.",
@@ -49,6 +67,11 @@ export function ChangelogPage() {
   return (
     <DocPage>
       <PageHeader eyebrow={`v${site.version}`} title="Changelog" description="What changed in each version of RGF DS." />
+      <h2>v0.4.0</h2>
+      <ul>{v040.map((g) => <li key={g}><Md text={g} /></li>)}</ul>
+      <h3>Upgrading from 0.3</h3>
+      <p>Built-in texts are now English by default. Nothing else in the API changes. See <Link to="/docs/localization">Localization</Link>.</p>
+      <CodeBlock code={migration040} title="migration.tsx" />
       <h2>v0.3.0</h2>
       <ul>{v030.map((g) => <li key={g}><Md text={g} /></li>)}</ul>
       <h3>Upgrading from 0.2</h3>

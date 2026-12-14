@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { DateFilter, periodItems, type DateRangeValue } from "rgf-ds"
+import { DateFilter, type DateRangeValue } from "rgf-ds"
 
 // Compact date filter (icon shows a dot when a filter is active).
 export default function DateFilterDemo() {
@@ -9,7 +9,6 @@ export default function DateFilterDemo() {
     <div className="flex items-center gap-3 rounded-lg px-2 py-1 ring-1 ring-foreground/10">
       <span className="text-sm text-muted-foreground">Period: {period ?? "all"}</span>
       <DateFilter
-        items={periodItems}
         period={period}
         onPeriodChange={setPeriod}
         range={range}

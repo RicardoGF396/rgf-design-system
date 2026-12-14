@@ -1,12 +1,11 @@
 import { useState } from "react"
-import { es } from "react-day-picker/locale"
 import { CalendarIcon } from "../icons"
 
 import { cn } from "../lib/cn"
-import { shortMonthName } from "../lib/dates"
 import { Button } from "./button"
 import { Calendar } from "./calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
+import { useLocale } from "../lib/locale"
 
 // Convierte un valor yyyy-mm-dd a Date local (evita el corrimiento por zona
 // horaria que provoca `new Date("yyyy-mm-dd")`).
@@ -39,10 +38,11 @@ export function DatePicker({
   id,
   value,
   onChange,
-  placeholder = "Selecciona una fecha",
+  placeholder,
   disabled,
   className,
 }: DatePickerProps) {
+  const msg = useLocale()
   const [open, setOpen] = useState(false)
   const date = toDate(value)
 
@@ -63,7 +63,7 @@ export function DatePicker({
         }
       >
         <span className="truncate">
-          {date ? `${date.getDate()} de ${shortMonthName(date)}, ${date.getFullYear()}` : placeholder}
+          {date ? msg.formatDate(date) : (placeholder ?? msg.datePicker.placeholder)}
         </span>
         <CalendarIcon data-icon="inline-end" className="text-muted-foreground" />
       </PopoverTrigger>
@@ -72,7 +72,6 @@ export function DatePicker({
           mode="single"
           selected={date}
           defaultMonth={date}
-          locale={es}
           autoFocus
           onSelect={(d) => {
             onChange(d ? toISO(d) : null)
