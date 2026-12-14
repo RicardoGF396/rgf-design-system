@@ -444,6 +444,7 @@ export const docs: DocEntry[] = [
       "Los filtros se recuerdan por tabla en localStorage (`storageKey`).",
       "Con `mobileCard`, en móvil se muestra una lista de tarjetas en lugar de la tabla.",
       "Dale altura al contenedor (p. ej. `flex-1`) para que la paginación quede siempre visible.",
+      "Trae su propio filtro de periodo en la barra (`periodItems`, `period`, `onPeriodChange`): no añadas un PeriodFilter aparte. La tabla no filtra por fecha: la página recibe la clave en `onPeriodChange` y filtra sus filas.",
     ],
     fixes: [
       "Orden por columna (`sort` en cada columna y `primarySort`).",
@@ -484,7 +485,26 @@ export const docs: DocEntry[] = [
     name: "Period Filter",
     category: "Patrones",
     description: "Select de periodo estándar (hoy, 7 días, 30 días, este mes).",
+    guidance: [
+      "Es para páginas hechas a mano. En listados usa el filtro de periodo que ya trae DataTableShell.",
+      "El valor es una clave de `periodItems`: `hoy` (desde hoy a las 00:00), `7d` y `30d` (últimos 7 / 30 días contando hoy) y `mes` (desde el día 1 del mes actual).",
+      "Solo guarda la clave: filtrar los datos es trabajo de la página. `todayISODay()` y `toISODay(date)` dan fechas `YYYY-MM-DD` para comparar.",
+      "Con `items` puedes pasar otras opciones (clave → etiqueta).",
+    ],
     examples: [["default", "Básico"]],
     exports: ["PeriodFilter", "periodItems"],
+  },
+  {
+    slug: "page-actions",
+    name: "Page Actions",
+    category: "Patrones",
+    description: "Slot para las acciones principales de una página: la página declara sus botones y el layout los pinta en el header.",
+    guidance: [
+      "El layout envuelve las páginas con `PageActionsProvider value={elemento}`, donde el elemento es el hueco del header (un `useState` con ref callback).",
+      "Las páginas solo usan `<PageActions>`; sin proveedor no se renderiza nada (no es un error).",
+      "Pon ahí solo la acción principal (p. ej. «Nuevo pedido»), no acciones de fila.",
+    ],
+    examples: [["default", "Layout con header"]],
+    exports: ["PageActions", "PageActionsProvider"],
   },
 ]
