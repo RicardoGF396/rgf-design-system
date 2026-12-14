@@ -1,11 +1,11 @@
 import { BookOpen, Palette, Rocket, SwatchBook, Wrench, type LucideIcon } from "lucide-react"
 
-// Guías del sitio (sidebar, buscador y pie de página).
+// Site guides (sidebar, search and footer).
 export const guides: { to: string; label: string; description: string; icon: LucideIcon }[] = [
-  { to: "/docs/instalacion", label: "Instalación", description: "Instala el paquete y configura los estilos.", icon: Rocket },
-  { to: "/docs/temas", label: "Temas y providers", description: "Modo oscuro, acentos y tu propia marca.", icon: Palette },
-  { to: "/docs/tokens", label: "Tokens de diseño", description: "Colores, tipografía y radios del sistema.", icon: SwatchBook },
-  { to: "/docs/novedades", label: "Novedades", description: "Qué cambió en cada versión.", icon: Wrench },
+  { to: "/docs/installation", label: "Installation", description: "Install the package and set up the styles.", icon: Rocket },
+  { to: "/docs/theming", label: "Theming and providers", description: "Dark mode, accents and your own brand.", icon: Palette },
+  { to: "/docs/tokens", label: "Design tokens", description: "The system's colors, typography and radii.", icon: SwatchBook },
+  { to: "/docs/changelog", label: "Changelog", description: "What changed in each version.", icon: Wrench },
 ]
 
 export const storybookIcon = BookOpen

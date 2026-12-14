@@ -10,7 +10,7 @@ import { docs, docsBySlug, getExamples, storyPath } from "../lib/registry"
 import { site } from "../lib/site"
 
 function Md({ text }: { text: string }) {
-  // `código` → <code>
+  // `code` → <code>
   const parts = text.split(/(`[^`]+`)/g)
   return <>{parts.map((p, i) => (p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p))}</>
 }
@@ -18,7 +18,7 @@ function Md({ text }: { text: string }) {
 export function ComponentPage() {
   const { slug = "" } = useParams()
   const entry = docsBySlug[slug]
-  if (!entry) return <Navigate to="/componentes" replace />
+  if (!entry) return <Navigate to="/components" replace />
   const examples = getExamples(entry)
   const index = docs.indexOf(entry)
   const prev = docs[index - 1]
@@ -35,7 +35,7 @@ export function ComponentPage() {
           className="flex items-center gap-2 text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground"
         >
           <BookOpen className="size-3.5" />
-          Abrir en Storybook
+          Open in Storybook
         </a>
       }
     >
@@ -51,7 +51,7 @@ export function ComponentPage() {
           {entry.fixes && (
             <Badge variant="outline" className="gap-1 font-normal text-muted-foreground">
               <Wrench className="size-3" />
-              {entry.fixes.length} {entry.fixes.length === 1 ? "corrección" : "correcciones"}
+              {entry.fixes.length} {entry.fixes.length === 1 ? "fix" : "fixes"}
             </Badge>
           )}
         </div>
@@ -60,18 +60,18 @@ export function ComponentPage() {
       {examples.map((ex, i) => (
         <section key={ex.id}>
           <h2 id={ex.id} className={i === 0 ? "!mt-0" : undefined}>
-            {examples.length > 1 || i > 0 ? ex.title : "Ejemplo"}
+            {examples.length > 1 || i > 0 ? ex.title : "Example"}
           </h2>
           <ComponentPreview component={ex.component} code={ex.code} align={entry.alignStart ? "start" : "center"} />
         </section>
       ))}
 
-      <h2 id="importar">Importar</h2>
+      <h2 id="import">Import</h2>
       <CodeBlock code={importCode} title={`${entry.slug}.tsx`} />
 
       {entry.guidance && (
         <>
-          <h2 id="uso">Uso</h2>
+          <h2 id="usage">Usage</h2>
           <ul>
             {entry.guidance.map((g) => (
               <li key={g}>
@@ -84,11 +84,11 @@ export function ComponentPage() {
 
       {entry.fixes && (
         <>
-          <h2 id="correcciones">Correcciones</h2>
+          <h2 id="fixes">Fixes</h2>
           <div className="rounded-xl border bg-site-subtle p-5">
             <p className="flex items-center gap-2 text-sm font-medium">
               <Wrench className="size-4 text-muted-foreground" />
-              Mejoras respecto al proyecto base
+              Improvements over the base project
               <Badge variant="outline" className="ml-auto font-mono font-normal">
                 v0.1.0
               </Badge>
@@ -107,12 +107,12 @@ export function ComponentPage() {
       <nav className="mt-16 grid gap-3 sm:grid-cols-2">
         {prev ? (
           <Link
-            to={`/componentes/${prev.slug}`}
+            to={`/components/${prev.slug}`}
             className="group rounded-xl border p-4 transition-colors hover:border-foreground/25 hover:bg-site-subtle"
           >
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
-              Anterior
+              Previous
             </span>
             <span className="mt-1 block font-medium">{prev.name}</span>
           </Link>
@@ -121,11 +121,11 @@ export function ComponentPage() {
         )}
         {next && (
           <Link
-            to={`/componentes/${next.slug}`}
+            to={`/components/${next.slug}`}
             className="group rounded-xl border p-4 text-right transition-colors hover:border-foreground/25 hover:bg-site-subtle"
           >
             <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-              Siguiente
+              Next
               <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
             </span>
             <span className="mt-1 block font-medium">{next.name}</span>

@@ -2,20 +2,20 @@ import { Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from "rgf
 
 export default function TabsDemo() {
   return (
-    <Tabs defaultValue="resumen" className="w-full max-w-md">
+    <Tabs defaultValue="summary" className="w-full max-w-md">
       <TabsList>
-        <TabsTrigger value="resumen">Resumen</TabsTrigger>
-        <TabsTrigger value="pedidos">Pedidos</TabsTrigger>
-        <TabsTrigger value="notas">Notas</TabsTrigger>
+        <TabsTrigger value="summary">Summary</TabsTrigger>
+        <TabsTrigger value="orders">Orders</TabsTrigger>
+        <TabsTrigger value="notes">Notes</TabsTrigger>
       </TabsList>
-      <TabsContent value="resumen">
-        <Card><CardContent className="text-sm text-muted-foreground">Cliente desde marzo 2024 · 18 pedidos.</CardContent></Card>
+      <TabsContent value="summary">
+        <Card><CardContent className="text-sm text-muted-foreground">Customer since March 2024 · 18 orders.</CardContent></Card>
       </TabsContent>
-      <TabsContent value="pedidos">
-        <Card><CardContent className="text-sm text-muted-foreground">Último pedido: #1042 el 3 de diciembre.</CardContent></Card>
+      <TabsContent value="orders">
+        <Card><CardContent className="text-sm text-muted-foreground">Last order: #1042 on Dec 3.</CardContent></Card>
       </TabsContent>
-      <TabsContent value="notas">
-        <Card><CardContent className="text-sm text-muted-foreground">Prefiere entregas por la mañana.</CardContent></Card>
+      <TabsContent value="notes">
+        <Card><CardContent className="text-sm text-muted-foreground">Prefers morning deliveries.</CardContent></Card>
       </TabsContent>
     </Tabs>
   )

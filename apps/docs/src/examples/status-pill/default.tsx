@@ -1,14 +1,14 @@
 import { StatusPill } from "rgf-ds"
 
-// Estándar semáforo: el tono comunica el significado, no la página.
+// Traffic-light standard: the tone conveys meaning, not the page.
 export default function StatusPillDemo() {
   return (
     <div className="flex flex-wrap gap-2">
-      <StatusPill tone="success" resolved>Pagado</StatusPill>
-      <StatusPill tone="info">Enviado</StatusPill>
-      <StatusPill tone="warning">Pendiente</StatusPill>
-      <StatusPill tone="critical">Vencido</StatusPill>
-      <StatusPill tone="neutral" resolved>No aplica</StatusPill>
+      <StatusPill tone="success" resolved>Paid</StatusPill>
+      <StatusPill tone="info">Shipped</StatusPill>
+      <StatusPill tone="warning">Pending</StatusPill>
+      <StatusPill tone="critical">Overdue</StatusPill>
+      <StatusPill tone="neutral" resolved>Not applicable</StatusPill>
     </div>
   )
 }

@@ -1,5 +1,5 @@
-// Historias "Playground" con controles (args) para los componentes base.
-// Se insertan al inicio de la historia generada del componente.
+// "Playground" stories with controls (args) for the base components.
+// They are inserted at the top of the component's generated story file.
 type Playground = { component: string; imports: string; meta: string; story: string }
 
 const variants = (...v: string[]) => JSON.stringify(v)
@@ -13,7 +13,7 @@ export const playgrounds: Record<string, Playground> = {
     size: { control: "select", options: ${variants("xs", "sm", "default", "lg")} },
     disabled: { control: "boolean" },
   },
-  args: { children: "Botón", variant: "default", size: "default", disabled: false },`,
+  args: { children: "Button", variant: "default", size: "default", disabled: false },`,
     story: `export const Playground: Story = {}`,
   },
   badge: {
@@ -22,7 +22,7 @@ export const playgrounds: Record<string, Playground> = {
     meta: `  argTypes: {
     variant: { control: "select", options: ${variants("default", "secondary", "outline", "destructive", "ghost", "link")} },
   },
-  args: { children: "Etiqueta", variant: "default" },`,
+  args: { children: "Label", variant: "default" },`,
     story: `export const Playground: Story = {}`,
   },
   "status-pill": {
@@ -32,7 +32,7 @@ export const playgrounds: Record<string, Playground> = {
     tone: { control: "select", options: ${variants("success", "info", "warning", "critical", "neutral")} },
     resolved: { control: "boolean" },
   },
-  args: { children: "Pagado", tone: "success", resolved: true },`,
+  args: { children: "Paid", tone: "success", resolved: true },`,
     story: `export const Playground: Story = {}`,
   },
   input: {
@@ -43,13 +43,13 @@ export const playgrounds: Record<string, Playground> = {
     disabled: { control: "boolean" },
     "aria-invalid": { control: "boolean" },
   },
-  args: { placeholder: "Escribe algo…", type: "text", disabled: false, "aria-invalid": false },`,
+  args: { placeholder: "Type something…", type: "text", disabled: false, "aria-invalid": false },`,
     story: `export const Playground: Story = { render: (args) => <Input className="w-72" {...args} /> }`,
   },
   textarea: {
     component: "Textarea",
     imports: `import { Textarea } from "rgf-ds"`,
-    meta: `  args: { placeholder: "Escribe algo…", disabled: false },`,
+    meta: `  args: { placeholder: "Type something…", disabled: false },`,
     story: `export const Playground: Story = { render: (args) => <Textarea className="w-80" {...args} /> }`,
   },
   checkbox: {
@@ -72,7 +72,7 @@ import { Toggle } from "rgf-ds"`,
     variant: { control: "select", options: ${variants("default", "outline")} },
     size: { control: "select", options: ${variants("sm", "default", "lg")} },
   },
-  args: { variant: "default", size: "default", "aria-label": "Negritas", children: <Bold /> },`,
+  args: { variant: "default", size: "default", "aria-label": "Bold", children: <Bold /> },`,
     story: `export const Playground: Story = {}`,
   },
   progress: {

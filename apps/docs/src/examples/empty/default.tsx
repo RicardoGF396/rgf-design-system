@@ -9,7 +9,7 @@ import {
   EmptyTitle,
 } from "rgf-ds"
 
-// Lista vacía: nunca una tabla en blanco.
+// Empty list: never a blank table.
 export default function EmptyDemo() {
   return (
     <Empty className="border">
@@ -17,13 +17,13 @@ export default function EmptyDemo() {
         <EmptyMedia variant="icon">
           <PackageOpen />
         </EmptyMedia>
-        <EmptyTitle>Aún no hay productos</EmptyTitle>
-        <EmptyDescription>Agrega tu primer producto para empezar a vender.</EmptyDescription>
+        <EmptyTitle>No products yet</EmptyTitle>
+        <EmptyDescription>Add your first product to start selling.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button>
           <Plus data-icon="inline-start" />
-          Agregar producto
+          Add product
         </Button>
       </EmptyContent>
     </Empty>

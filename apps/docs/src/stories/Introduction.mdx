@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Introduction" />
+
+# RGF DS
+
+A React design system: accessible components on **Base UI**, design tokens and
+production-ready patterns, with **Tailwind CSS v4**.
+
+## Installation
+
+```bash
+npm install rgf-ds
+```
+
+```css
+@import "tailwindcss";
+@import "rgf-ds/fonts.css";
+@import "rgf-ds/theme.css";
+```
+
+```tsx
+import { Button, ThemeProvider, Toaster, TooltipProvider } from "rgf-ds"
+```
+
+## How to use this Storybook
+
+- **Toolbar:** switch the **theme** (light/dark), the **accent** and the
+  **navigation color** to see every component in all its variants.
+- **Playground:** base components have a story with controls to try their props.
+- **Docs:** each component has a page with its description, usage notes, fixes
+  and the code of every example.
+- **Accessibility:** the *Accessibility* tab checks every story with axe.
+
+Stories are generated from the same examples as the documentation site, so both
+always show the same thing.

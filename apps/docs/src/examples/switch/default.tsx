@@ -4,8 +4,8 @@ export default function SwitchDemo() {
   return (
     <Field orientation="horizontal" className="max-w-sm">
       <FieldContent>
-        <FieldLabel htmlFor="stock">Avisar stock bajo</FieldLabel>
-        <FieldDescription>Cuando un producto baja del mínimo.</FieldDescription>
+        <FieldLabel htmlFor="stock">Low stock alert</FieldLabel>
+        <FieldDescription>When a product drops below the minimum.</FieldDescription>
       </FieldContent>
       <Switch id="stock" defaultChecked />
     </Field>

@@ -4,46 +4,46 @@ import { z } from "zod"
 import { Button, Field, FieldError, FieldGroup, FieldLabel, Input, toast } from "rgf-ds"
 
 const schema = z.object({
-  nombre: z.string().min(2, "Escribe al menos 2 caracteres"),
-  correo: z.email("Correo no válido"),
+  name: z.string().min(2, "Enter at least 2 characters"),
+  email: z.email("Invalid email"),
 })
 
-// Formularios: react-hook-form + zod + Field*.
+// Forms: react-hook-form + zod + Field*.
 export default function FieldWithReactHookForm() {
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { nombre: "", correo: "" },
+    defaultValues: { name: "", email: "" },
   })
 
   return (
     <form
       className="w-full max-w-sm"
-      onSubmit={form.handleSubmit((data) => toast.success(`Guardado: ${data.nombre}`))}
+      onSubmit={form.handleSubmit((data) => toast.success(`Saved: ${data.name}`))}
     >
       <FieldGroup>
         <Controller
-          name="nombre"
+          name="name"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="rhf-nombre">Nombre</FieldLabel>
-              <Input id="rhf-nombre" aria-invalid={fieldState.invalid} {...field} />
+              <FieldLabel htmlFor="rhf-name">Name</FieldLabel>
+              <Input id="rhf-name" aria-invalid={fieldState.invalid} {...field} />
               <FieldError errors={[fieldState.error]} />
             </Field>
           )}
         />
         <Controller
-          name="correo"
+          name="email"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="rhf-correo">Correo</FieldLabel>
-              <Input id="rhf-correo" type="email" aria-invalid={fieldState.invalid} {...field} />
+              <FieldLabel htmlFor="rhf-email">Email</FieldLabel>
+              <Input id="rhf-email" type="email" aria-invalid={fieldState.invalid} {...field} />
               <FieldError errors={[fieldState.error]} />
             </Field>
           )}
         />
-        <Button type="submit">Enviar</Button>
+        <Button type="submit">Submit</Button>
       </FieldGroup>
     </form>
   )

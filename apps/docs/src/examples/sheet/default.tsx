@@ -10,20 +10,20 @@ import {
   StatusPill,
 } from "rgf-ds"
 
-// Detalle sin cambiar de página.
+// Details without leaving the page.
 export default function SheetDemo() {
   return (
     <Sheet>
-      <SheetTrigger render={<Button variant="outline" />}>Ver pedido</SheetTrigger>
+      <SheetTrigger render={<Button variant="outline" />}>View order</SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Pedido #1042</SheetTitle>
-          <SheetDescription>Ana Martínez · 3 artículos</SheetDescription>
+          <SheetTitle>Order #1042</SheetTitle>
+          <SheetDescription>Ana Martínez · 3 items</SheetDescription>
         </SheetHeader>
         <div className="grid gap-3 px-4 text-sm">
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Estado</span>
-            <StatusPill tone="success" resolved>Pagado</StatusPill>
+            <span className="text-muted-foreground">Status</span>
+            <StatusPill tone="success" resolved>Paid</StatusPill>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Total</span>
@@ -31,7 +31,7 @@ export default function SheetDemo() {
           </div>
         </div>
         <SheetFooter>
-          <Button>Marcar como enviado</Button>
+          <Button>Mark as shipped</Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>

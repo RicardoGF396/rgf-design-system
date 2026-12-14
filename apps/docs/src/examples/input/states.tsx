@@ -4,13 +4,13 @@ export default function InputStates() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <Field>
-        <FieldLabel htmlFor="disabled">Deshabilitado</FieldLabel>
-        <Input id="disabled" disabled defaultValue="No editable" />
+        <FieldLabel htmlFor="disabled">Disabled</FieldLabel>
+        <Input id="disabled" disabled defaultValue="Not editable" />
       </Field>
       <Field data-invalid>
-        <FieldLabel htmlFor="rfc">RFC</FieldLabel>
-        <Input id="rfc" aria-invalid defaultValue="ABC12" />
-        <FieldError>El RFC debe tener 12 o 13 caracteres.</FieldError>
+        <FieldLabel htmlFor="tax-id">Tax ID</FieldLabel>
+        <Input id="tax-id" aria-invalid defaultValue="ABC12" />
+        <FieldError>The tax ID must be 12 or 13 characters.</FieldError>
       </Field>
     </div>
   )

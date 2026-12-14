@@ -18,8 +18,8 @@ export function Logo() {
 
 const nav = [
   { to: "/method", label: "Method", match: "/method" },
-  { to: "/docs/instalacion", label: "Documentación", match: "/docs" },
-  { to: "/componentes", label: "Componentes", match: "/componentes" },
+  { to: "/docs/installation", label: "Docs", match: "/docs" },
+  { to: "/components", label: "Components", match: "/components" },
 ]
 
 const navLink =
@@ -30,7 +30,7 @@ export function SiteHeader({ onMenu, wide = true }: { onMenu?: () => void; wide?
     <header className="sticky top-0 z-40 border-b bg-site/85 backdrop-blur-md supports-[backdrop-filter]:bg-site/70">
       <div className={cn("mx-auto flex h-14 items-center gap-3 px-4 md:px-6", wide ? "max-w-[90rem]" : "max-w-6xl")}>
         {onMenu && (
-          <Button variant="ghost" size="icon-sm" className="-ml-1 md:hidden" aria-label="Abrir menú" onClick={onMenu}>
+          <Button variant="ghost" size="icon-sm" className="-ml-1 md:hidden" aria-label="Open menu" onClick={onMenu}>
             <Menu />
           </Button>
         )}
@@ -57,10 +57,10 @@ export function SiteHeader({ onMenu, wide = true }: { onMenu?: () => void; wide?
         <div className="ml-auto flex items-center gap-1.5">
           <SearchCommand className="w-8 justify-center px-0 md:w-56 md:justify-start md:pr-1.5 md:pl-2.5 lg:w-64" />
           <Separator orientation="vertical" className="mx-1 hidden h-5 md:block" />
-          <Button variant="ghost" size="icon-sm" aria-label="Paquete en npm" nativeButton={false} render={<a href={site.npm} target="_blank" rel="noreferrer" />} className="hidden sm:inline-flex">
+          <Button variant="ghost" size="icon-sm" aria-label="npm package" nativeButton={false} render={<a href={site.npm} target="_blank" rel="noreferrer" />} className="hidden sm:inline-flex">
             <NpmIcon className="size-[1.1rem]" />
           </Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Repositorio en GitHub" nativeButton={false} render={<a href={site.github} target="_blank" rel="noreferrer" />}>
+          <Button variant="ghost" size="icon-sm" aria-label="GitHub repository" nativeButton={false} render={<a href={site.github} target="_blank" rel="noreferrer" />}>
             <GithubIcon className="size-4" />
           </Button>
           <ThemeToggle />

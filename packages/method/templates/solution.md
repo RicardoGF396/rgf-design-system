@@ -30,7 +30,7 @@ TODO
 
 <!-- Map each part of the solution to an rgf-ds pattern or component.
      Patterns: data-table (DataTableShell), detail, form (Field + inputs), dashboard,
-     settings, wizard. Catalog: https://rgf-design-system.vercel.app/componentes -->
+     settings, wizard. Catalog: https://rgf-design-system.vercel.app/components -->
 
 | Part of the solution | rgf-ds pattern / components | Gap (needs something new?) |
 | -------------------- | --------------------------- | -------------------------- |

@@ -1,37 +1,37 @@
 import { Button, toast } from "rgf-ds"
 
-// Monta <Toaster /> una vez en la raíz de tu app. Sigue el tema claro/oscuro.
+// Mount <Toaster /> once at the root of your app. It follows the light/dark theme.
 export default function ToastDemo() {
   return (
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" onClick={() => toast.success("Cambios guardados")}>
-        Éxito
+      <Button variant="outline" onClick={() => toast.success("Changes saved")}>
+        Success
       </Button>
-      <Button variant="outline" onClick={() => toast.error("No se pudo guardar")}>
+      <Button variant="outline" onClick={() => toast.error("Could not save")}>
         Error
       </Button>
       <Button
         variant="outline"
         onClick={() =>
-          toast("Pedido archivado", {
-            description: "Lo encuentras en Archivados.",
-            action: { label: "Deshacer", onClick: () => toast.info("Restaurado") },
+          toast("Order archived", {
+            description: "You can find it in Archived.",
+            action: { label: "Undo", onClick: () => toast.info("Restored") },
           })
         }
       >
-        Con acción
+        With action
       </Button>
       <Button
         variant="outline"
         onClick={() =>
           toast.promise(new Promise((resolve) => setTimeout(resolve, 1500)), {
-            loading: "Guardando…",
-            success: "Pedido guardado",
-            error: "No se pudo guardar",
+            loading: "Saving…",
+            success: "Order saved",
+            error: "Could not save",
           })
         }
       >
-        Con promesa
+        With promise
       </Button>
     </div>
   )

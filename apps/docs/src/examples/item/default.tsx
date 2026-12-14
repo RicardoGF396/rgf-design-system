@@ -15,10 +15,10 @@ export default function ItemDemo() {
       <Item variant="outline">
         <ItemContent>
           <ItemTitle>Plan Pro</ItemTitle>
-          <ItemDescription>$1,499 MXN al mes · se renueva el 1 de enero.</ItemDescription>
+          <ItemDescription>$1,499 per month · renews on Jan 1.</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline" size="sm">Cambiar</Button>
+          <Button variant="outline" size="sm">Change</Button>
         </ItemActions>
       </Item>
       <Item variant="muted" size="sm" render={<a href="#" />}>
@@ -26,7 +26,7 @@ export default function ItemDemo() {
           <BadgeCheck />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Tu perfil está verificado</ItemTitle>
+          <ItemTitle>Your profile is verified</ItemTitle>
         </ItemContent>
         <ItemActions>
           <ChevronRight className="size-4" />

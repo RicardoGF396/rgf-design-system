@@ -7,7 +7,7 @@ export default function ScrollAreaDemo() {
   return (
     <ScrollArea className="h-64 w-48 rounded-lg ring-1 ring-foreground/10">
       <div className="p-4">
-        <h4 className="mb-3 text-sm font-medium">Versiones</h4>
+        <h4 className="mb-3 text-sm font-medium">Versions</h4>
         {tags.map((tag) => (
           <Fragment key={tag}>
             <div className="text-sm">{tag}</div>

@@ -6,7 +6,7 @@ import {
   InputGroupText,
 } from "rgf-ds"
 
-// Prefijos y sufijos sin padding manual.
+// Prefixes and suffixes without manual padding.
 export default function InputGroupDemo() {
   return (
     <div className="grid w-full max-w-sm gap-4">
@@ -14,7 +14,7 @@ export default function InputGroupDemo() {
         <InputGroupAddon>
           <Search />
         </InputGroupAddon>
-        <InputGroupInput placeholder="Buscar productos" />
+        <InputGroupInput placeholder="Search products" />
       </InputGroup>
       <InputGroup>
         <InputGroupAddon>
@@ -22,7 +22,7 @@ export default function InputGroupDemo() {
         </InputGroupAddon>
         <InputGroupInput type="number" placeholder="0.00" />
         <InputGroupAddon align="inline-end">
-          <InputGroupText>MXN</InputGroupText>
+          <InputGroupText>USD</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
     </div>

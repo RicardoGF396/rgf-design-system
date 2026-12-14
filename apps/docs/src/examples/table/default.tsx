@@ -8,38 +8,38 @@ import {
   TableRow,
 } from "rgf-ds"
 
-const pedidos = [
-  { id: "#1042", cliente: "Ana Martínez", total: "$1,250.00", estado: "Pagado" },
-  { id: "#1041", cliente: "Diego Sánchez", total: "$980.50", estado: "Pendiente" },
-  { id: "#1040", cliente: "Lucía Herrera", total: "$3,410.00", estado: "Enviado" },
+const orders = [
+  { id: "#1042", customer: "Ana Martínez", total: "$1,250.00", status: "Paid" },
+  { id: "#1041", customer: "Diego Sánchez", total: "$980.50", status: "Pending" },
+  { id: "#1040", customer: "Lucía Herrera", total: "$3,410.00", status: "Shipped" },
 ]
 
-const tono = { Pagado: "success", Pendiente: "warning", Enviado: "info" } as const
+const tone = { Paid: "success", Pending: "warning", Shipped: "info" } as const
 
-// Tabla estándar: className="data-table" aplica el estilo del sistema.
+// Standard table: className="data-table" applies the system styles.
 export default function TableDemo() {
   return (
     <div className="w-full overflow-hidden rounded-xl ring-1 ring-foreground/10">
       <Table className="data-table">
         <TableHeader>
           <TableRow>
-            <TableHead>Pedido</TableHead>
-            <TableHead>Cliente</TableHead>
-            <TableHead>Estado</TableHead>
+            <TableHead>Order</TableHead>
+            <TableHead>Customer</TableHead>
+            <TableHead>Status</TableHead>
             <TableHead className="text-right">Total</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {pedidos.map((p) => (
-            <TableRow key={p.id}>
-              <TableCell className="font-medium text-foreground">{p.id}</TableCell>
-              <TableCell>{p.cliente}</TableCell>
+          {orders.map((o) => (
+            <TableRow key={o.id}>
+              <TableCell className="font-medium text-foreground">{o.id}</TableCell>
+              <TableCell>{o.customer}</TableCell>
               <TableCell>
-                <StatusPill tone={tono[p.estado as keyof typeof tono]} resolved={p.estado === "Pagado"}>
-                  {p.estado}
+                <StatusPill tone={tone[o.status as keyof typeof tone]} resolved={o.status === "Paid"}>
+                  {o.status}
                 </StatusPill>
               </TableCell>
-              <TableCell className="text-right tabular-nums">{p.total}</TableCell>
+              <TableCell className="text-right tabular-nums">{o.total}</TableCell>
             </TableRow>
           ))}
         </TableBody>

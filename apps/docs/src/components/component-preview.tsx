@@ -4,7 +4,7 @@ import { cn } from "rgf-ds"
 
 import { CodeBlock, CopyButton } from "./code-block"
 
-// Vista previa en vivo + código fuente del ejemplo (el mismo archivo).
+// Live preview + the example's source code (the same file).
 export function ComponentPreview({
   component: Example,
   code,
@@ -37,8 +37,8 @@ export function ComponentPreview({
     <div className="not-prose overflow-hidden rounded-xl border bg-site">
       <div className="flex items-center gap-1 border-b bg-site-subtle px-2 py-1.5">
         <div role="tablist" className="flex gap-1">
-          {tab("preview", Eye, "Vista previa")}
-          {tab("code", Code2, "Código")}
+          {tab("preview", Eye, "Preview")}
+          {tab("code", Code2, "Code")}
         </div>
         <CopyButton
           value={code.trimEnd()}

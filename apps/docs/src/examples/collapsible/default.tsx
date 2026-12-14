@@ -7,11 +7,11 @@ export default function CollapsibleDemo() {
       <CollapsibleTrigger
         render={<Button variant="ghost" className="w-full justify-between" />}
       >
-        Detalles del envío
+        Shipping details
         <ChevronRight className="transition-transform in-data-[panel-open]:rotate-90" />
       </CollapsibleTrigger>
       <CollapsibleContent className="px-3 pb-3 text-sm text-muted-foreground">
-        Paquetería Estafeta · guía 8123 4567 · llega el jueves.
+        Estafeta courier · tracking 8123 4567 · arrives Thursday.
       </CollapsibleContent>
     </Collapsible>
   )

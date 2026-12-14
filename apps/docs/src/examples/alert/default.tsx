@@ -6,13 +6,13 @@ export default function AlertDemo() {
     <div className="grid w-full max-w-lg gap-4">
       <Alert>
         <Info />
-        <AlertTitle>Nueva versión disponible</AlertTitle>
-        <AlertDescription>Actualiza para obtener las últimas correcciones.</AlertDescription>
+        <AlertTitle>New version available</AlertTitle>
+        <AlertDescription>Update to get the latest fixes.</AlertDescription>
       </Alert>
       <Alert variant="destructive">
         <CircleAlert />
-        <AlertTitle>No se pudo cobrar</AlertTitle>
-        <AlertDescription>La tarjeta fue rechazada. Intenta con otro método.</AlertDescription>
+        <AlertTitle>Payment failed</AlertTitle>
+        <AlertDescription>The card was declined. Try another method.</AlertDescription>
       </Alert>
     </div>
   )

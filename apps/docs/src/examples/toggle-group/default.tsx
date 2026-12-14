@@ -3,14 +3,14 @@ import { ToggleGroup, ToggleGroupItem } from "rgf-ds"
 
 export default function ToggleGroupDemo() {
   return (
-    <ToggleGroup variant="outline" defaultValue={["izquierda"]}>
-      <ToggleGroupItem value="izquierda" aria-label="Alinear a la izquierda">
+    <ToggleGroup variant="outline" defaultValue={["left"]}>
+      <ToggleGroupItem value="left" aria-label="Align left">
         <AlignLeft />
       </ToggleGroupItem>
-      <ToggleGroupItem value="centro" aria-label="Centrar">
+      <ToggleGroupItem value="center" aria-label="Center">
         <AlignCenter />
       </ToggleGroupItem>
-      <ToggleGroupItem value="derecha" aria-label="Alinear a la derecha">
+      <ToggleGroupItem value="right" aria-label="Align right">
         <AlignRight />
       </ToggleGroupItem>
     </ToggleGroup>

@@ -37,26 +37,26 @@ export function ThemingPage() {
 
   return (
     <DocPage>
-      <PageHeader eyebrow="Empezar" title="Temas y providers" description="Modo claro/oscuro, color de acento y color de navegación, guardados en el navegador." />
+      <PageHeader eyebrow="Get started" title="Theming and providers" description="Light/dark mode, accent color and navigation color, saved in the browser." />
 
-      <h2>Tema</h2>
+      <h2>Theme</h2>
       <div className="flex gap-2">
         {(["light", "dark", "system"] as const).map((t) => (
           <Button key={t} variant={theme === t ? "default" : "outline"} size="sm" onClick={() => setTheme(t)}>
-            {{ light: "Claro", dark: "Oscuro", system: "Sistema" }[t]}
+            {{ light: "Light", dark: "Dark", system: "System" }[t]}
           </Button>
         ))}
       </div>
 
-      <h2>Acento</h2>
-      <p>Cambia <code>--primary</code> y <code>--ring</code>. Pruébalo: todo el sitio cambia.</p>
+      <h2>Accent</h2>
+      <p>Changes <code>--primary</code> and <code>--ring</code>. Try it: the whole site changes.</p>
       <Swatches options={ACCENTS} value={accent} onChange={setAccent} />
 
-      <h2>Color de navegación</h2>
-      <p>Color del <code>Sidebar</code>; cada cliente puede tener el suyo.</p>
+      <h2>Navigation color</h2>
+      <p>The <code>Sidebar</code> color; each customer can have their own.</p>
       <Swatches options={NAV_COLORS} value={navColor} onChange={setNavColor} />
 
-      <h2>Configuración</h2>
+      <h2>Setup</h2>
       <CodeBlock
         code={`import { AccentProvider, NavColorProvider, ThemeProvider, useTheme } from "${pkg}"
 
@@ -68,12 +68,12 @@ export function ThemingPage() {
   </AccentProvider>
 </ThemeProvider>
 
-// En cualquier componente
+// In any component
 const { theme, setTheme } = useTheme()`}
       />
 
-      <h2>Tu propia marca</h2>
-      <p>Sobrescribe los tokens después de importar el tema. No hace falta tocar los componentes:</p>
+      <h2>Your own brand</h2>
+      <p>Override the tokens after importing the theme. No need to touch the components:</p>
       <CodeBlock
         language="css"
         code={`@import "tailwindcss";
@@ -83,15 +83,15 @@ const { theme, setTheme } = useTheme()`}
   --primary: #033158;
   --primary-foreground: #ffffff;
   --radius: 0.5rem;
-  --wds-root-font-size: 100%; /* el sistema usa 90% por defecto */
+  --wds-root-font-size: 100%; /* the system uses 90% by default */
 }
 .dark {
   --primary: #4f91cf;
 }`}
       />
 
-      <h2>Tamaño de texto</h2>
-      <p><code>FontSizeProvider</code> escala toda la interfaz (100%, 115%, 130%) para quien necesite verla más grande.</p>
+      <h2>Text size</h2>
+      <p><code>FontSizeProvider</code> scales the whole interface (100%, 115%, 130%) for people who need it larger.</p>
     </DocPage>
   )
 }

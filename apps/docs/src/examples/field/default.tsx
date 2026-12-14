@@ -11,32 +11,32 @@ import {
   Textarea,
 } from "rgf-ds"
 
-// Field* da estructura, espaciado y accesibilidad a cualquier formulario.
+// Field* gives structure, spacing and accessibility to any form.
 export default function FieldDemo() {
   return (
     <form className="w-full max-w-md" onSubmit={(e) => e.preventDefault()}>
       <FieldSet>
-        <FieldLegend>Datos del cliente</FieldLegend>
-        <FieldDescription>Se usan en cotizaciones y facturas.</FieldDescription>
+        <FieldLegend>Customer details</FieldLegend>
+        <FieldDescription>Used on quotes and invoices.</FieldDescription>
         <FieldGroup>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="nombre">Nombre</FieldLabel>
-              <Input id="nombre" placeholder="Ana" />
+              <FieldLabel htmlFor="first-name">First name</FieldLabel>
+              <Input id="first-name" placeholder="Ana" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="apellido">Apellido</FieldLabel>
-              <Input id="apellido" placeholder="Martínez" />
+              <FieldLabel htmlFor="last-name">Last name</FieldLabel>
+              <Input id="last-name" placeholder="Martínez" />
             </Field>
           </div>
           <Field>
-            <FieldLabel htmlFor="direccion">Dirección</FieldLabel>
-            <Textarea id="direccion" placeholder="Calle, número, colonia" />
+            <FieldLabel htmlFor="address">Address</FieldLabel>
+            <Textarea id="address" placeholder="Street, number, neighborhood" />
           </Field>
           <FieldSeparator />
           <Field orientation="horizontal">
-            <Button type="submit">Guardar</Button>
-            <Button type="button" variant="outline">Cancelar</Button>
+            <Button type="submit">Save</Button>
+            <Button type="button" variant="outline">Cancel</Button>
           </Field>
         </FieldGroup>
       </FieldSet>

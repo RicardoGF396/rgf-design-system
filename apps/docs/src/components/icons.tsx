@@ -1,4 +1,4 @@
-// Marcas que lucide no incluye.
+// Brand icons lucide does not include.
 export function GithubIcon(props: React.ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>

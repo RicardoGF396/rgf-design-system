@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { es } from "date-fns/locale"
+import { enUS } from "date-fns/locale"
 import { Calendar } from "rgf-ds"
 
 export default function CalendarDemo() {
@@ -9,7 +9,7 @@ export default function CalendarDemo() {
       mode="single"
       selected={date}
       onSelect={setDate}
-      locale={es}
+      locale={enUS}
       className="rounded-lg ring-1 ring-foreground/10"
     />
   )

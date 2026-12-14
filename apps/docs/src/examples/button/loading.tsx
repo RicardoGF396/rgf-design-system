@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Button, Spinner } from "rgf-ds"
 
-// Carga en botón: Spinner + disabled, sin cambiar el texto.
+// Button loading: Spinner + disabled, without changing the label.
 export default function ButtonLoading() {
   const [loading, setLoading] = useState(false)
   return (
@@ -13,7 +13,7 @@ export default function ButtonLoading() {
       }}
     >
       {loading && <Spinner data-icon="inline-start" />}
-      Guardar cambios
+      Save changes
     </Button>
   )
 }

@@ -9,9 +9,9 @@ export function ComponentsIndexPage() {
   return (
     <div className="max-w-6xl">
       <PageHeader
-        eyebrow="Catálogo"
-        title="Componentes"
-        description={`${docs.length} componentes y patrones accesibles, con modo oscuro y listos para producción.`}
+        eyebrow="Catalog"
+        title="Components"
+        description={`${docs.length} accessible components and patterns, with dark mode and ready for production.`}
       />
       <div className="space-y-14">
         {categories.map((cat) => {
@@ -26,7 +26,7 @@ export function ComponentsIndexPage() {
                 {items.map((d) => (
                     <Link
                       key={d.slug}
-                      to={`/componentes/${d.slug}`}
+                      to={`/components/${d.slug}`}
                       className="group flex flex-col rounded-xl border bg-site transition-colors hover:border-foreground/25 hover:bg-site-subtle"
                     >
                       <div className="flex flex-1 flex-col p-4">

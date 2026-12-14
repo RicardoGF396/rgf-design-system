@@ -12,8 +12,8 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
 
-// Página de documentación: contenido + índice "En esta página" generado a
-// partir de los <h2> del artículo.
+// Docs page: content + an "On this page" index built
+// from the article's <h2> headings.
 export function DocPage({ children, className, aside }: { children: ReactNode; className?: string; aside?: ReactNode }) {
   const ref = useRef<HTMLElement>(null)
   const { pathname } = useLocation()

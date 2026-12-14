@@ -15,14 +15,14 @@ import {
 } from "rgf-ds"
 
 const items = [
-  { title: "Inicio", icon: Home, active: true },
-  { title: "Pedidos", icon: ShoppingBag, badge: "12" },
-  { title: "Clientes", icon: Users },
-  { title: "Inventario", icon: Boxes },
+  { title: "Home", icon: Home, active: true },
+  { title: "Orders", icon: ShoppingBag, badge: "12" },
+  { title: "Customers", icon: Users },
+  { title: "Inventory", icon: Boxes },
 ]
 
-// En una app real: <SidebarProvider><Sidebar />…<SidebarInset /></SidebarProvider>.
-// Aquí usamos collapsible="none" para mostrarlo dentro de la página.
+// In a real app: <SidebarProvider><Sidebar />…<SidebarInset /></SidebarProvider>.
+// Here we use collapsible="none" to show it inside the page.
 export default function SidebarDemo() {
   return (
     <SidebarProvider className="min-h-0 w-auto">
@@ -53,7 +53,7 @@ export default function SidebarDemo() {
             <SidebarMenuItem>
               <SidebarMenuButton>
                 <Settings />
-                <span>Configuración</span>
+                <span>Settings</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

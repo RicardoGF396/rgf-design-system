@@ -10,24 +10,24 @@ import {
   AlertDialogTrigger,
   Button, toast} from "rgf-ds"
 
-// Confirmaciones destructivas: siempre AlertDialog, nunca confirm().
+// Destructive confirmations: always AlertDialog, never confirm().
 export default function AlertDialogDemo() {
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="destructive" />}>
-        Eliminar cliente
+        Delete customer
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>¿Eliminar a Ana Martínez?</AlertDialogTitle>
+          <AlertDialogTitle>Delete Ana Martínez?</AlertDialogTitle>
           <AlertDialogDescription>
-            Se borrarán sus datos y su historial. Esta acción no se puede deshacer.
+            Their data and history will be erased. This action can't be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={() => toast.success("Cliente eliminado")}>
-            Eliminar
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="destructive" onClick={() => toast.success("Customer deleted")}>
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

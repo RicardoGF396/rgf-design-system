@@ -11,7 +11,7 @@ import {
   Kbd,
 } from "rgf-ds"
 
-// Paleta de comandos (⌘K). CommandDialog ya envuelve a sus hijos en <Command>.
+// Command palette (⌘K). CommandDialog already wraps its children in <Command>.
 export default function CommandDialogDemo() {
   const [open, setOpen] = useState(false)
 
@@ -29,16 +29,16 @@ export default function CommandDialogDemo() {
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
-        Buscar… <Kbd>⌘K</Kbd>
+        Search… <Kbd>⌘K</Kbd>
       </Button>
-      <CommandDialog open={open} onOpenChange={setOpen} title="Buscador">
-        <CommandInput placeholder="Ir a…" />
+      <CommandDialog open={open} onOpenChange={setOpen} title="Search">
+        <CommandInput placeholder="Go to…" />
         <CommandList>
-          <CommandEmpty>Sin resultados.</CommandEmpty>
-          <CommandGroup heading="Páginas">
-            <CommandItem onSelect={() => setOpen(false)}><Home /> Inicio</CommandItem>
-            <CommandItem onSelect={() => setOpen(false)}><Users /> Clientes</CommandItem>
-            <CommandItem onSelect={() => setOpen(false)}><FileText /> Facturas</CommandItem>
+          <CommandEmpty>No results.</CommandEmpty>
+          <CommandGroup heading="Pages">
+            <CommandItem onSelect={() => setOpen(false)}><Home /> Home</CommandItem>
+            <CommandItem onSelect={() => setOpen(false)}><Users /> Customers</CommandItem>
+            <CommandItem onSelect={() => setOpen(false)}><FileText /> Invoices</CommandItem>
           </CommandGroup>
         </CommandList>
       </CommandDialog>

@@ -1,7 +1,7 @@
 import type { ComponentType } from "react"
 
-// Registro de la documentación: un ejemplo = un archivo en src/examples.
-// El mismo archivo se renderiza en vivo y se muestra como código.
+// Docs registry: one example = one file in src/examples.
+// The same file is rendered live and shown as code.
 const modules = import.meta.glob<{ default: ComponentType }>("../examples/*/*.tsx", {
   eager: true,
 })
@@ -28,7 +28,7 @@ export function getExamples(entry: DocEntry): Example[] {
 
 export const docsBySlug = Object.fromEntries(docs.map((d) => [d.slug, d]))
 
-/** Id de la historia en Storybook (título "Categoría/Nombre"). */
+/** Storybook story id (title "Category/Name"). */
 export function storyPath(entry: DocEntry) {
   const id = `${entry.category}-${entry.name}`
     .normalize("NFD")

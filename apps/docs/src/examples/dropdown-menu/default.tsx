@@ -11,33 +11,33 @@ import {
   DropdownMenuTrigger,
 } from "rgf-ds"
 
-// Menú de acciones por fila. DropdownMenuLabel siempre dentro de un Group.
+// Row actions menu. DropdownMenuLabel always goes inside a Group.
 export default function DropdownMenuDemo() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="outline" size="icon" aria-label="Acciones" />}
+        render={<Button variant="outline" size="icon" aria-label="Actions" />}
       >
         <MoreHorizontal />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-48">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Pedido #1042</DropdownMenuLabel>
+          <DropdownMenuLabel>Order #1042</DropdownMenuLabel>
           <DropdownMenuItem>
             <Pencil />
-            Editar
+            Edit
             <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Copy />
-            Duplicar
+            Duplicate
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive">
             <Trash2 />
-            Eliminar
+            Delete
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

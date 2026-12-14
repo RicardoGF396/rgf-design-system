@@ -17,8 +17,8 @@ import { categories, docs } from "../lib/docs-data"
 import { methodSteps } from "../lib/method"
 import { guides } from "../lib/nav"
 
-// Buscador global (⌘K): guías y componentes. Usa el CommandDialog del propio
-// sistema.
+// Global search (⌘K): guides and components. Uses the system's own
+// CommandDialog.
 export function SearchCommand({ className }: { className?: string }) {
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
@@ -44,22 +44,22 @@ export function SearchCommand({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Buscar"
+        aria-label="Search"
         className={cn(
           "group flex h-8 items-center gap-2 rounded-lg border bg-site-subtle pr-1.5 pl-2.5 text-sm text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground",
           className
         )}
       >
         <Search className="size-3.5" />
-        {/* En móvil solo se ve la lupa. */}
+        {/* On mobile only the icon shows. */}
         <span className="hidden flex-1 text-left md:block">Buscar…</span>
         <KbdGroup className="hidden md:inline-flex">
           <Kbd>⌘</Kbd>
           <Kbd>K</Kbd>
         </KbdGroup>
       </button>
-      <CommandDialog open={open} onOpenChange={setOpen} title="Buscar en la documentación" className="sm:max-w-lg" commandProps={{ filter }}>
-        <CommandInput placeholder="Busca un componente o guía…" />
+      <CommandDialog open={open} onOpenChange={setOpen} title="Search the docs" className="sm:max-w-lg" commandProps={{ filter }}>
+        <CommandInput placeholder="Search a component or guide…" />
         <CommandList className="max-h-96">
           <CommandEmpty>Sin resultados.</CommandEmpty>
           <CommandGroup heading="Method">
@@ -78,7 +78,7 @@ export function SearchCommand({ className }: { className?: string }) {
                 </CommandItem>
               ))}
           </CommandGroup>
-          <CommandGroup heading="Guías">
+          <CommandGroup heading="Guides">
             {guides.map((g) => (
               <CommandItem key={g.to} value={g.label} keywords={[g.description]} onSelect={() => go(g.to)}>
                 <g.icon />
@@ -92,7 +92,7 @@ export function SearchCommand({ className }: { className?: string }) {
               {docs
                 .filter((d) => d.category === cat)
                 .map((d) => (
-                  <CommandItem key={d.slug} value={d.name} keywords={[d.slug, d.description]} onSelect={() => go(`/componentes/${d.slug}`)}>
+                  <CommandItem key={d.slug} value={d.name} keywords={[d.slug, d.description]} onSelect={() => go(`/components/${d.slug}`)}>
                     <Component />
                     {d.name}
                   </CommandItem>
@@ -107,7 +107,7 @@ export function SearchCommand({ className }: { className?: string }) {
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
 
-// Coincidencia por subcadena: primero por nombre, luego por descripción.
+// Substring match: name first, then description.
 function filter(value: string, search: string, keywords?: string[]) {
   const q = norm(search.trim())
   if (!q) return 1

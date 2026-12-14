@@ -3,7 +3,7 @@ import { cn } from "rgf-ds"
 
 export type TocItem = { id: string; label: string }
 
-// Índice "En esta página" con la sección visible resaltada.
+// "On this page" index with the visible section highlighted.
 export function Toc({ items }: { items: TocItem[] }) {
   const [active, setActive] = useState(items[0]?.id)
 
@@ -24,8 +24,8 @@ export function Toc({ items }: { items: TocItem[] }) {
 
   if (items.length < 2) return null
   return (
-    <nav aria-label="En esta página" className="text-[0.8rem]">
-      <p className="eyebrow mb-3">En esta página</p>
+    <nav aria-label="On this page" className="text-[0.8rem]">
+      <p className="eyebrow mb-3">On this page</p>
       <ul className="space-y-1 border-l">
         {items.map((item) => (
           <li key={item.id}>

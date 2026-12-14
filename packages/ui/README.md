@@ -1,40 +1,41 @@
 # rgf-ds
 
-Design system de React: componentes accesibles (shadcn/ui sobre **Base UI**),
-tokens de diseño y patrones listos para producción, con **Tailwind CSS v4**.
+A React design system: accessible components on **Base UI**, design tokens and
+production-ready patterns, with **Tailwind CSS v4**.
 
-**Documentación y ejemplos:** [rgf-design-system.vercel.app](https://rgf-design-system.vercel.app)
+**Docs and examples:** [rgf-design-system.vercel.app](https://rgf-design-system.vercel.app)
 
-- 45+ componentes y patrones (DataTable, DatePicker, StatusPill…)
-- Modo claro / oscuro, acentos y color de navegación configurables
-- Tipado con TypeScript, ESM con tree-shaking, listo para Next.js (`"use client"`)
+- 45+ components and patterns (DataTable, DatePicker, StatusPill…)
+- Light / dark mode, configurable accents and navigation color
+- Typed with TypeScript, tree-shakeable ESM, ready for Next.js (`"use client"`)
+- Comes with a method to go from a real problem to a shipped module: [rgf-method](https://rgf-design-system.vercel.app/method)
 
-## Instalación
+## Installation
 
 ```bash
 npm install rgf-ds
 ```
 
-Requiere **React 19**.
+Requires **React 19**.
 
-### Con Tailwind CSS v4 (recomendado)
+### With Tailwind CSS v4 (recommended)
 
-En tu CSS principal:
+In your main CSS file:
 
 ```css
 @import "tailwindcss";
-@import "rgf-ds/fonts.css"; /* opcional: Inter auto-hospedada */
+@import "rgf-ds/fonts.css"; /* optional: self-hosted Inter */
 @import "rgf-ds/theme.css";
 ```
 
-### Sin Tailwind
+### Without Tailwind
 
 ```ts
 import "rgf-ds/styles.css"
-import "rgf-ds/fonts.css" // opcional
+import "rgf-ds/fonts.css" // optional
 ```
 
-## Uso
+## Usage
 
 ```tsx
 import { Button, ThemeProvider, Toaster, TooltipProvider, toast } from "rgf-ds"
@@ -43,7 +44,7 @@ export function App() {
   return (
     <ThemeProvider defaultTheme="light">
       <TooltipProvider>
-        <Button onClick={() => toast.success("¡Listo!")}>Guardar</Button>
+        <Button onClick={() => toast.success("Saved!")}>Save</Button>
         <Toaster />
       </TooltipProvider>
     </ThemeProvider>
@@ -51,15 +52,15 @@ export function App() {
 }
 ```
 
-Los componentes usan la prop `render` de Base UI para componer (no `asChild`):
+Components compose with Base UI's `render` prop (not `asChild`):
 
 ```tsx
-<DialogTrigger render={<Button variant="outline" />}>Abrir</DialogTrigger>
+<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
 ```
 
-## Gráficas
+## Charts
 
-`Chart` vive en una ruta aparte y usa [recharts](https://recharts.org), que se instala solo si lo necesitas:
+`Chart` lives in its own entry point and uses [recharts](https://recharts.org), which you install only if you need it:
 
 ```bash
 npm install recharts
@@ -69,9 +70,9 @@ npm install recharts
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "rgf-ds/chart"
 ```
 
-## Personalizar la marca
+## Your brand
 
-Sobrescribe los tokens después de importar el tema:
+Override the tokens after importing the theme:
 
 ```css
 :root {
@@ -81,6 +82,6 @@ Sobrescribe los tokens después de importar el tema:
 }
 ```
 
-## Licencia
+## License
 
 MIT

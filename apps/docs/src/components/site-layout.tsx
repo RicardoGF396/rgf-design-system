@@ -27,7 +27,7 @@ function SideNav() {
         </div>
       </div>
       <div>
-        <p className="eyebrow mb-2.5">Empezar</p>
+        <p className="eyebrow mb-2.5">Get started</p>
         <div className="border-l">
           {guides.map((g) => (
             <NavLink key={g.to} to={g.to} className={linkClass}>
@@ -46,7 +46,7 @@ function SideNav() {
             </p>
             <div className="border-l">
               {items.map((d) => (
-                <NavLink key={d.slug} to={`/componentes/${d.slug}`} className={linkClass}>
+                <NavLink key={d.slug} to={`/components/${d.slug}`} className={linkClass}>
                   {d.name}
                 </NavLink>
               ))}

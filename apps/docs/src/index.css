@@ -2,13 +2,13 @@
 @import "rgf-ds/fonts.css";
 @import "rgf-ds/theme.css";
 
-/* Clases del propio sitio de documentación */
+/* Classes used by the docs site itself */
 @source "./";
 
-/* ── Superficies del sitio ────────────────────────────────────────────────
-   El gris de --background es el fondo de un panel (app). El sitio de docs
-   usa su propia superficie blanca y un "canvas" para las vistas previas,
-   donde los componentes se ven en su contexto real. */
+/* ── Site surfaces ───────────────────────────────────────────────────────
+   The gray --background is a panel (app) background. The docs site uses its
+   own white surface and a "canvas" for previews, where components are seen
+   in their real context. */
 :root {
   --wds-root-font-size: 100%;
   --site-bg: oklch(1 0 0);
@@ -16,7 +16,7 @@
   --canvas: #f4f4f4;
   --canvas-dot: oklch(0 0 0 / 0.07);
 
-  /* Bloques de código (tema claro) */
+  /* Code blocks (light theme) */
   --code-bg: oklch(0.985 0 0);
   --code-plain: #24292f;
   --code-comment: #6e7781;
@@ -36,7 +36,7 @@
   --canvas: oklch(0.165 0 0);
   --canvas-dot: oklch(1 0 0 / 0.06);
 
-  /* Bloques de código (tema oscuro) */
+  /* Code blocks (dark theme) */
   --code-bg: oklch(0.17 0 0);
   --code-plain: #d4d4d8;
   --code-comment: #7f848e;

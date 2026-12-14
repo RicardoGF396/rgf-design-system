@@ -3,8 +3,8 @@ import { Check, Copy, FileCode2, Terminal } from "lucide-react"
 import { Highlight, type PrismTheme } from "prism-react-renderer"
 import { cn } from "rgf-ds"
 
-// Los colores salen de variables CSS (--code-*, en index.css), así el bloque
-// sigue al tema claro/oscuro sin volver a renderizar.
+// Colors come from CSS variables (--code-*, in index.css), so the block
+// follows the light/dark theme without re-rendering.
 const token = (name: string) => `var(--code-${name})`
 const theme: PrismTheme = {
   plain: { color: token("plain"), backgroundColor: "transparent" },
@@ -35,7 +35,7 @@ export function CopyButton({ value, className }: { value: string; className?: st
     <button
       type="button"
       onClick={copy}
-      aria-label={copied ? "Copiado" : "Copiar código"}
+      aria-label={copied ? "Copied" : "Copy code"}
       className={cn(
         "inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground [&_svg]:size-3.5",
         className
@@ -46,7 +46,7 @@ export function CopyButton({ value, className }: { value: string; className?: st
   )
 }
 
-// Bloque de código con resaltado, encabezado opcional y botón para copiar.
+// Highlighted code block with an optional header and a copy button.
 export function CodeBlock({
   code,
   language = "tsx",
@@ -58,7 +58,7 @@ export function CodeBlock({
   language?: string
   title?: string
   className?: string
-  /** Sin encabezado: botón de copiar flotante. */
+  /** No header: floating copy button. */
   bare?: boolean
 }) {
   const Icon = language === "bash" ? Terminal : FileCode2

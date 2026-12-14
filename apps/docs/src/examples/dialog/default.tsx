@@ -14,29 +14,29 @@ import {
   Input,
 } from "rgf-ds"
 
-// Crear o editar algo corto sin cambiar de página.
+// Create or edit something short without leaving the page.
 export default function DialogDemo() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Editar perfil</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Editar perfil</DialogTitle>
-          <DialogDescription>Los cambios se guardan al confirmar.</DialogDescription>
+          <DialogTitle>Edit profile</DialogTitle>
+          <DialogDescription>Changes are saved when you confirm.</DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="d-nombre">Nombre</FieldLabel>
-            <Input id="d-nombre" defaultValue="Ricardo González" />
+            <FieldLabel htmlFor="d-name">Name</FieldLabel>
+            <Input id="d-name" defaultValue="Ricardo González" />
           </Field>
           <Field>
-            <FieldLabel htmlFor="d-usuario">Usuario</FieldLabel>
-            <Input id="d-usuario" defaultValue="@ricardo" />
+            <FieldLabel htmlFor="d-username">Username</FieldLabel>
+            <Input id="d-username" defaultValue="@ricardo" />
           </Field>
         </FieldGroup>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancelar</DialogClose>
-          <Button>Guardar</Button>
+          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+          <Button>Save</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

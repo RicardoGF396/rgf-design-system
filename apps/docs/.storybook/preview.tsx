@@ -10,24 +10,24 @@ const navColors = ["oscuro", "pizarra", "azul", "verde", "violeta", "vino"]
 const preview: Preview = {
   globalTypes: {
     theme: {
-      description: "Tema",
+      description: "Theme",
       toolbar: {
-        title: "Tema",
+        title: "Theme",
         icon: "mirror",
         items: [
-          { value: "light", title: "Claro", icon: "sun" },
-          { value: "dark", title: "Oscuro", icon: "moon" },
+          { value: "light", title: "Light", icon: "sun" },
+          { value: "dark", title: "Dark", icon: "moon" },
         ],
         dynamicTitle: true,
       },
     },
     accent: {
-      description: "Color de acento",
-      toolbar: { title: "Acento", icon: "paintbrush", items: accents, dynamicTitle: true },
+      description: "Accent color",
+      toolbar: { title: "Accent", icon: "paintbrush", items: accents, dynamicTitle: true },
     },
     nav: {
-      description: "Color de navegación",
-      toolbar: { title: "Navegación", icon: "sidebar", items: navColors, dynamicTitle: true },
+      description: "Navigation color",
+      toolbar: { title: "Navigation", icon: "sidebar", items: navColors, dynamicTitle: true },
     },
   },
   initialGlobals: { theme: "light", accent: "neutral", nav: "oscuro" },
@@ -58,7 +58,7 @@ const preview: Preview = {
     a11y: { test: "todo" },
     options: {
       storySort: {
-        order: ["Introducción", "Acciones", "Formularios", "Fechas", "Datos", "Overlays", "Navegación", "Patrones"],
+        order: ["Introduction", "Actions", "Forms", "Dates", "Data", "Overlays", "Navigation", "Patterns"],
       },
     },
   },

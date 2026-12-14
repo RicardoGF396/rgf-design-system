@@ -1,6 +1,6 @@
 import { Skeleton } from "rgf-ds"
 
-// Carga de contenido: Skeleton con la forma de lo que viene.
+// Content loading: a Skeleton shaped like what is coming.
 export default function SkeletonDemo() {
   return (
     <div className="flex items-center gap-4">

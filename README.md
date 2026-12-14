@@ -1,38 +1,39 @@
 # RGF DS
 
-Design system de React: componentes accesibles, tokens y patrones para construir paneles. Hecho con React 19, Base UI y Tailwind CSS v4.
+A React design system: accessible components, tokens and patterns for building panels, plus a method to go from a real problem to a shipped module. Built with React 19, Base UI and Tailwind CSS v4.
 
 ```bash
 npm install rgf-ds
 ```
 
-- **Paquete:** [`rgf-ds` en npm](https://www.npmjs.com/package/rgf-ds) · guía de uso en [`packages/ui/README.md`](packages/ui/README.md)
-- **Documentación:** [rgf-design-system.vercel.app](https://rgf-design-system.vercel.app) · [Storybook](https://rgf-design-system.vercel.app/storybook/) · [Novedades](https://rgf-design-system.vercel.app/docs/novedades)
+- **Package:** [`rgf-ds` on npm](https://www.npmjs.com/package/rgf-ds) · usage guide in [`packages/ui/README.md`](packages/ui/README.md)
+- **Docs:** [rgf-design-system.vercel.app](https://rgf-design-system.vercel.app) · [Method](https://rgf-design-system.vercel.app/method) · [Storybook](https://rgf-design-system.vercel.app/storybook/) · [Changelog](https://rgf-design-system.vercel.app/docs/changelog)
 
-## Estructura
+## Structure
 
-| Carpeta | Qué es |
+| Folder | What it is |
 |---|---|
-| `packages/ui` | La librería que se publica en npm (`rgf-ds`). |
-| `apps/docs` | El sitio de documentación y Storybook. Consume la librería como lo haría cualquier app. |
+| `packages/ui` | The library published to npm (`rgf-ds`). |
+| `packages/method` | The RGF method (`rgf-method`): templates, module spec and CLI. |
+| `apps/docs` | The docs site and Storybook. It consumes the library like any app would. |
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
-npm run dev         # sitio de documentación en http://localhost:5173
-npm run storybook   # Storybook en http://localhost:6006
-npm run build       # librería + sitio + Storybook
+npm run dev         # docs site at http://localhost:5173
+npm run storybook   # Storybook at http://localhost:6006
+npm run build       # library + site + Storybook
 ```
 
-Cada ejemplo de `apps/docs/src/examples/<componente>/` se muestra en vivo en el sitio, como código y como historia de Storybook (las historias se generan con `npm run stories`).
+Each example in `apps/docs/src/examples/<component>/` is shown live on the site, as code, and as a Storybook story (stories are generated with `npm run stories`).
 
-## Publicar una versión
+## Releasing a version
 
-1. Sube `version` en `packages/ui/package.json` y en `apps/docs/src/lib/site.ts`, y anota los cambios en la página de Novedades.
+1. Bump `version` in `packages/ui/package.json` and `apps/docs/src/lib/site.ts`, and add the changes to the Changelog page.
 2. `npm publish -w packages/ui`
 3. `git tag vX.Y.Z && git push --tags`
 
-## Licencia
+## License
 
 MIT

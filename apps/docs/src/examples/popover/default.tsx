@@ -14,14 +14,14 @@ import {
 export default function PopoverDemo() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>Dimensiones</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="outline" />}>Dimensions</PopoverTrigger>
       <PopoverContent className="w-72">
         <PopoverHeader>
-          <PopoverTitle>Dimensiones</PopoverTitle>
-          <PopoverDescription>Medidas del paquete en cm.</PopoverDescription>
+          <PopoverTitle>Dimensions</PopoverTitle>
+          <PopoverDescription>Package measurements in cm.</PopoverDescription>
         </PopoverHeader>
         <div className="grid grid-cols-3 gap-2">
-          {["Largo", "Ancho", "Alto"].map((label) => (
+          {["Length", "Width", "Height"].map((label) => (
             <Field key={label}>
               <FieldLabel htmlFor={label}>{label}</FieldLabel>
               <Input id={label} type="number" defaultValue={20} />

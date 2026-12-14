@@ -6,49 +6,49 @@ const groups: { title: string; tokens: [string, string][] }[] = [
   {
     title: "Base",
     tokens: [
-      ["background", "Fondo de página"],
-      ["foreground", "Texto principal"],
-      ["card", "Tarjetas y superficies"],
-      ["popover", "Menús y popovers"],
-      ["primary", "Acción principal"],
-      ["secondary", "Acción secundaria"],
-      ["muted", "Fondos suaves"],
-      ["muted-foreground", "Texto secundario"],
-      ["accent", "Hover / selección"],
-      ["border", "Bordes"],
-      ["input", "Borde de inputs"],
-      ["ring", "Foco"],
+      ["background", "Page background"],
+      ["foreground", "Main text"],
+      ["card", "Cards and surfaces"],
+      ["popover", "Menus and popovers"],
+      ["primary", "Primary action"],
+      ["secondary", "Secondary action"],
+      ["muted", "Subtle backgrounds"],
+      ["muted-foreground", "Secondary text"],
+      ["accent", "Hover / selection"],
+      ["border", "Borders"],
+      ["input", "Input border"],
+      ["ring", "Focus"],
     ],
   },
   {
-    title: "Semánticos",
+    title: "Semantic",
     tokens: [
-      ["destructive", "Error, eliminar"],
-      ["success", "Éxito, pagado"],
-      ["warning", "Advertencia, pendiente"],
-      ["info", "Informativo, en tránsito"],
+      ["destructive", "Error, delete"],
+      ["success", "Success, paid"],
+      ["warning", "Warning, pending"],
+      ["info", "Informational, in transit"],
     ],
   },
   {
-    title: "Estados (pastillas)",
+    title: "Status (pills)",
     tokens: [
-      ["badge-success", "Positivo"],
-      ["badge-info", "En tránsito"],
-      ["badge-warning", "Requiere atención"],
-      ["badge-critical", "Negativo / urgente"],
-      ["badge-neutral", "Resuelto / no aplica"],
+      ["badge-success", "Positive"],
+      ["badge-info", "In transit"],
+      ["badge-warning", "Needs attention"],
+      ["badge-critical", "Negative / urgent"],
+      ["badge-neutral", "Resolved / not applicable"],
     ],
   },
   {
-    title: "Gráficas",
-    tokens: [1, 2, 3, 4, 5].map((n) => [`chart-${n}`, `Serie ${n}`] as [string, string]),
+    title: "Charts",
+    tokens: [1, 2, 3, 4, 5].map((n) => [`chart-${n}`, `Series ${n}`] as [string, string]),
   },
   {
-    title: "Navegación",
+    title: "Navigation",
     tokens: [
-      ["sidebar", "Fondo del sidebar"],
-      ["sidebar-foreground", "Texto del sidebar"],
-      ["sidebar-accent", "Item activo"],
+      ["sidebar", "Sidebar background"],
+      ["sidebar-foreground", "Sidebar text"],
+      ["sidebar-accent", "Active item"],
     ],
   },
 ]
@@ -56,7 +56,7 @@ const groups: { title: string; tokens: [string, string][] }[] = [
 export function TokensPage() {
   return (
     <DocPage>
-      <PageHeader eyebrow="Fundamentos" title="Tokens de diseño" description="Variables CSS en :root (claro) y .dark (oscuro), expuestas como utilidades de Tailwind. Cambia el tema para ver ambos." />
+      <PageHeader eyebrow="Foundations" title="Design tokens" description="CSS variables in :root (light) and .dark (dark), exposed as Tailwind utilities. Switch the theme to see both." />
 
       {groups.map((g) => (
         <section key={g.title}>
@@ -75,15 +75,15 @@ export function TokensPage() {
         </section>
       ))}
 
-      <h2>Tipografía</h2>
+      <h2>Typography</h2>
       <div className="space-y-3 rounded-xl bg-card p-6 ring-1 ring-foreground/10">
-        <p className="font-heading text-4xl font-semibold tracking-tight">Inter Display · Títulos</p>
-        <p className="text-base">Inter · Texto de interfaz, legible en tamaños pequeños.</p>
-        <p className="text-sm text-muted-foreground">text-sm · muted-foreground para texto secundario</p>
+        <p className="font-heading text-4xl font-semibold tracking-tight">Inter Display · Headings</p>
+        <p className="text-base">Inter · Interface text, legible at small sizes.</p>
+        <p className="text-sm text-muted-foreground">text-sm · muted-foreground for secondary text</p>
         <p className="font-mono text-sm">font-mono · 0123456789</p>
       </div>
 
-      <h2>Radios</h2>
+      <h2>Radii</h2>
       <div className="flex flex-wrap gap-4">
         {["sm", "md", "lg", "xl", "2xl"].map((r) => (
           <div key={r} className="flex flex-col items-center gap-2 text-xs text-muted-foreground">
@@ -93,9 +93,9 @@ export function TokensPage() {
         ))}
       </div>
 
-      <h2>Uso</h2>
-      <p>Las páginas solo consumen utilidades; nunca colores directos.</p>
-      <CodeBlock code={`// ✅ Bien\n<div className="bg-card text-muted-foreground border rounded-lg" />\n\n// ❌ Mal\n<div className="bg-white text-zinc-500 rounded-[7px]" />`} />
+      <h2>Usage</h2>
+      <p>Pages only use utilities, never raw colors.</p>
+      <CodeBlock code={`// ✅ Do\n<div className="bg-card text-muted-foreground border rounded-lg" />\n\n// ❌ Don't\n<div className="bg-white text-zinc-500 rounded-[7px]" />`} />
     </DocPage>
   )
 }

@@ -9,26 +9,26 @@ import {
   SelectValue,
 } from "rgf-ds"
 
-const estados = {
-  pendiente: "Pendiente de pago",
-  pagado: "Pagado",
-  enviado: "Enviado",
-  entregado: "Entregado",
+const statuses = {
+  pending: "Awaiting payment",
+  paid: "Paid",
+  shipped: "Shipped",
+  delivered: "Delivered",
 }
 
-// Los SelectItem van dentro de SelectGroup. Pasar `items` permite que
-// SelectValue muestre la etiqueta en vez de la clave.
+// SelectItems go inside SelectGroup. Passing `items` lets
+// SelectValue show the label instead of the key.
 export default function SelectDemo() {
   return (
     <Field className="max-w-xs">
-      <FieldLabel>Estatus</FieldLabel>
-      <Select items={estados} defaultValue="pagado">
+      <FieldLabel>Status</FieldLabel>
+      <Select items={statuses} defaultValue="paid">
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            {Object.entries(estados).map(([value, label]) => (
+            {Object.entries(statuses).map(([value, label]) => (
               <SelectItem key={value} value={value}>
                 {label}
               </SelectItem>

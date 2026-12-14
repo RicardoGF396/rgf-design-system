@@ -6,6 +6,7 @@ import { CodeBlock, CopyButton } from "../components/code-block"
 import { SiteFooter } from "../components/site-footer"
 import { SiteHeader } from "../components/site-header"
 import { categories, docs, docsBySlug, getExamples } from "../lib/registry"
+import { methodSteps } from "../lib/method"
 import { installCommand, site } from "../lib/site"
 
 function Demo({ slug, className = "" }: { slug: string; className?: string }) {
@@ -17,7 +18,7 @@ function Demo({ slug, className = "" }: { slug: string; className?: string }) {
         <Example />
       </div>
       <Link
-        to={`/componentes/${slug}`}
+        to={`/components/${slug}`}
         className="flex items-center justify-between border-t px-4 py-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
       >
         <span className="font-medium">{entry.name}</span>
@@ -28,22 +29,22 @@ function Demo({ slug, className = "" }: { slug: string; className?: string }) {
 }
 
 const features = [
-  { icon: Layers, title: `${docs.length} componentes`, text: "Desde un botón hasta tablas de datos completas, en " + categories.length + " categorías." },
-  { icon: Accessibility, title: "Accesible", text: "Construido sobre Base UI: foco, teclado y ARIA resueltos por ti." },
-  { icon: Moon, title: "Claro y oscuro", text: "Tokens semánticos que cambian solos con el tema, sin clases extra." },
-  { icon: Palette, title: "Tu marca", text: "Acentos, color de navegación y tamaño de fuente configurables." },
-  { icon: Smartphone, title: "Móvil primero", text: "Tablas, modales y filtros pensados para pantallas chicas." },
-  { icon: Package, title: "Tree-shakeable", text: "ESM por módulo, tipos incluidos y CSS precompilado o con Tailwind v4." },
+  { icon: Layers, title: `${docs.length} components`, text: "From a button to full data tables, in " + categories.length + " categories." },
+  { icon: Accessibility, title: "Accessible", text: "Built on Base UI: focus, keyboard and ARIA handled for you." },
+  { icon: Moon, title: "Light and dark", text: "Semantic tokens that follow the theme, with no extra classes." },
+  { icon: Palette, title: "Your brand", text: "Configurable accents, navigation color and font size." },
+  { icon: Smartphone, title: "Mobile first", text: "Tables, dialogs and filters designed for small screens." },
+  { icon: Package, title: "Tree-shakeable", text: "ESM per module, types included, and CSS precompiled or through Tailwind v4." },
 ]
 
 const usage = `import { Button, Card, CardContent, StatusPill } from "${site.packageName}"
 
-export function Pedido() {
+export function OrderRow() {
   return (
     <Card>
       <CardContent className="flex items-center gap-3">
-        <StatusPill tone="success">Pagado</StatusPill>
-        <Button className="ml-auto">Ver detalle</Button>
+        <StatusPill tone="success">Paid</StatusPill>
+        <Button className="ml-auto">View details</Button>
       </CardContent>
     </Card>
   )
@@ -63,23 +64,23 @@ export function HomePage() {
         />
         <div className="relative mx-auto max-w-4xl px-4 pt-20 pb-16 text-center md:px-6 md:pt-28">
           <Link
-            to="/docs/novedades"
+            to="/docs/changelog"
             className="mx-auto mb-7 inline-flex items-center gap-2 rounded-full border bg-site py-1 pr-3 pl-1 text-xs text-muted-foreground shadow-xs transition-colors hover:text-foreground"
           >
-            <span className="rounded-full bg-foreground px-2 py-0.5 font-medium text-background">Nuevo</span>
-            Novedades de la v{site.version}
+            <span className="rounded-full bg-foreground px-2 py-0.5 font-medium text-background">New</span>
+            What's new in v{site.version}
             <ArrowRight className="size-3" />
           </Link>
           <h1 className="font-heading text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance md:text-[4.25rem]">
-            Componentes para paneles que se sienten bien
+            Components for panels that feel right
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            Un design system de React con componentes accesibles, tokens y patrones listos para producción.
-            Instálalo con npm y hazlo tuyo.
+            A React design system with accessible components, tokens, patterns and a method to go from a real
+            problem to a shipped module.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button size="lg" nativeButton={false} render={<Link to="/docs/instalacion" />} className="h-10 px-5">
-              Empezar
+            <Button size="lg" nativeButton={false} render={<Link to="/docs/installation" />} className="h-10 px-5">
+              Get started
               <ArrowRight data-icon="inline-end" />
             </Button>
             <div className="flex h-10 items-center gap-3 rounded-lg border bg-site pr-1.5 pl-4 font-mono text-sm shadow-xs">
@@ -91,7 +92,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── Mosaico de componentes en vivo ── */}
+      {/* ── Live component mosaic ── */}
       <section className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="canvas-dots rounded-2xl border p-3 md:p-4">
           <div className="grid gap-3 md:grid-cols-6 md:gap-4">
@@ -104,15 +105,15 @@ export function HomePage() {
             <Demo slug="field" className="md:col-span-3" />
           </div>
         </div>
-        <p className="mt-4 text-center text-xs text-muted-foreground">Todo lo de arriba es interactivo: son los componentes reales del paquete.</p>
+        <p className="mt-4 text-center text-xs text-muted-foreground">Everything above is interactive: these are the real components from the package.</p>
       </section>
 
-      {/* ── Características ── */}
+      {/* ── Features ── */}
       <section className="mx-auto max-w-6xl px-4 pt-28 md:px-6">
         <div className="max-w-2xl">
-          <p className="eyebrow">Por qué RGF DS</p>
+          <p className="eyebrow">Why RGF DS</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold tracking-[-0.025em] text-balance md:text-4xl">
-            Lo aburrido ya está resuelto, para que te enfoques en tu producto
+            The boring parts are solved, so you can focus on your product
           </h2>
         </div>
         <div className="mt-12 grid overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">
@@ -126,18 +127,18 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── Uso ── */}
+      {/* ── Usage ── */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-28 md:px-6 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          <p className="eyebrow">Empieza en minutos</p>
+          <p className="eyebrow">Start in minutes</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold tracking-[-0.025em] text-balance md:text-4xl">
-            Instala, importa y construye
+            Install, import and build
           </h2>
           <ol className="mt-8 space-y-6">
             {[
-              ["Instala el paquete", `${installCommand} — React 19 y, si quieres, Tailwind CSS v4.`],
-              ["Importa los estilos", "Un import de CSS con los tokens del tema, claro y oscuro."],
-              ["Usa los componentes", "Todo sale de un solo paquete, con tipos de TypeScript."],
+              ["Install the package", `${installCommand}: React 19 and, optionally, Tailwind CSS v4.`],
+              ["Import the styles", "One CSS import with the theme tokens, light and dark."],
+              ["Use the components", "Everything comes from one package, with TypeScript types."],
             ].map(([title, text], i) => (
               <li key={title} className="flex gap-4">
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs">{i + 1}</span>
@@ -148,28 +149,58 @@ export function HomePage() {
               </li>
             ))}
           </ol>
-          <Button variant="outline" className="mt-8" nativeButton={false} render={<Link to="/docs/instalacion" />}>
-            Guía de instalación
+          <Button variant="outline" className="mt-8" nativeButton={false} render={<Link to="/docs/installation" />}>
+            Installation guide
             <ArrowRight data-icon="inline-end" />
           </Button>
         </div>
-        <CodeBlock code={usage} title="pedido.tsx" />
+        <CodeBlock code={usage} title="order-row.tsx" />
       </section>
 
-      {/* ── Patrón completo ── */}
+      {/* ── Method ── */}
       <section className="mx-auto max-w-6xl px-4 pt-28 md:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="eyebrow">Patrones</p>
+            <p className="eyebrow">Method</p>
             <h2 className="mt-3 font-heading text-3xl font-semibold tracking-[-0.025em] text-balance md:text-4xl">
-              Pantallas completas, no solo piezas
+              From a real problem to a shipped module
             </h2>
             <p className="mt-3 text-muted-foreground">
-              DataTable trae métricas, filtros, búsqueda, orden, selección y paginación en un solo componente.
+              Components are step 5 of 7. The RGF method starts earlier: understand the problem, choose the solution and write a
+              spec that design, code and agents can all read.
             </p>
           </div>
-          <Button variant="ghost" nativeButton={false} render={<Link to="/componentes/data-table-shell" />}>
-            Ver DataTable
+          <Button variant="ghost" nativeButton={false} render={<Link to="/method" />}>
+            Read the method
+            <ArrowRight data-icon="inline-end" />
+          </Button>
+        </div>
+        <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {methodSteps.slice(0, 4).map((step) => (
+            <li key={step.n} className="rounded-xl border bg-site p-5">
+              <step.icon className="size-5" strokeWidth={1.75} />
+              <p className="mt-4 font-mono text-xs text-muted-foreground">Step {step.n}</p>
+              <p className="mt-1 font-medium">{step.title}</p>
+              <p className="mt-1.5 font-mono text-xs text-muted-foreground">→ {step.output}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ── Full pattern ── */}
+      <section className="mx-auto max-w-6xl px-4 pt-28 md:px-6">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Patterns</p>
+            <h2 className="mt-3 font-heading text-3xl font-semibold tracking-[-0.025em] text-balance md:text-4xl">
+              Complete screens, not just pieces
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              DataTable brings metrics, filters, search, sorting, selection and pagination in a single component.
+            </p>
+          </div>
+          <Button variant="ghost" nativeButton={false} render={<Link to="/components/data-table-shell" />}>
+            View DataTable
             <ArrowRight data-icon="inline-end" />
           </Button>
         </div>
@@ -186,12 +217,12 @@ export function HomePage() {
             className="pointer-events-none absolute inset-0 [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:16px_16px] opacity-[0.07]"
           />
           <h2 className="relative font-heading text-3xl font-semibold tracking-[-0.025em] text-balance md:text-4xl">
-            Construye tu próximo panel con RGF DS
+            Build your next panel with RGF DS
           </h2>
-          <p className="relative mx-auto mt-3 max-w-md text-background/70">Gratis, de código abierto y con licencia MIT.</p>
+          <p className="relative mx-auto mt-3 max-w-md text-background/70">Free, open source and MIT licensed.</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            <Button size="lg" variant="secondary" nativeButton={false} render={<Link to="/docs/instalacion" />} className="h-10 px-5">
-              Empezar ahora
+            <Button size="lg" variant="secondary" nativeButton={false} render={<Link to="/docs/installation" />} className="h-10 px-5">
+              Get started now
               <ArrowRight data-icon="inline-end" />
             </Button>
             <Button
