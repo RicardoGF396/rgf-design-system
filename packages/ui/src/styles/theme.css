@@ -1,0 +1,467 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   RGF DS · tema para Tailwind CSS v4
+
+   Uso (en el CSS principal de tu app):
+     @import "tailwindcss";
+     @import "rgf-ds/theme.css";
+
+   Incluye tokens (claro/oscuro), acentos, colores de navegación, variantes de
+   shadcn/ui y le indica a Tailwind que escanee las clases de la librería.
+   ────────────────────────────────────────────────────────────────────────── */
+@import "./animations.css";
+@import "./shadcn-base.css";
+
+/* Tailwind genera las utilidades que usan los componentes de la librería. */
+@source "../components";
+@source "../patterns";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    /* Tipografía: Inter (estática) para texto, Inter Display para títulos */
+    --font-heading: 'InterDisplay', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-table-foreground: var(--table-foreground);
+    --color-table-header: var(--table-header);
+    /* Badges de estado: semáforo semántico (+ info azul y neutral gris) */
+    --color-badge-neutral: var(--badge-neutral);
+    --color-badge-success: var(--badge-success);
+    --color-badge-info: var(--badge-info);
+    --color-badge-warning: var(--badge-warning);
+    --color-badge-critical: var(--badge-critical);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Fondo de página gris para dar contraste a las superficies blancas */
+    --background: #f1f1f1;
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --success: oklch(0.527 0.154 150.069);
+    --success-foreground: oklch(0.985 0 0);
+    --warning: oklch(0.769 0.188 70.08);
+    --warning-foreground: oklch(0.205 0 0);
+    --info: oklch(0.546 0.245 262.881);
+    --info-foreground: oklch(0.985 0 0);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.527 0.154 150.069);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    /* Texto de tablas: mas suave que el foreground general */
+    --table-foreground: #4b4b4b;
+    /* Fondo del encabezado de tablas */
+    --table-header: #f7f7f7;
+    /* Pastillas de estado (patron Orders): gris para estados resueltos,
+       naranja para atencion de pago, amarillo para preparacion pendiente */
+    --badge-neutral: #e3e3e3;
+    --badge-success: #c3ecd1;
+    --badge-info: #cfe0fb;
+    --badge-warning: #ffe27a;
+    --badge-critical: #ffcfcf;
+    /* Sidebar oscuro sobre contenido claro (patron del layout base) */
+    --sidebar: oklch(0.17 0 0);
+    --sidebar-foreground: oklch(0.87 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.205 0 0);
+    --sidebar-accent: oklch(0.26 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 8%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --success: oklch(0.696 0.17 162.48);
+    --success-foreground: oklch(0.145 0 0);
+    --warning: oklch(0.769 0.188 70.08);
+    --warning-foreground: oklch(0.145 0 0);
+    --info: oklch(0.623 0.214 259.815);
+    --info-foreground: oklch(0.985 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.696 0.17 162.48);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --table-foreground: oklch(0.85 0 0);
+    --table-header: oklch(0.24 0 0);
+    --badge-neutral: oklch(0.32 0 0);
+    --badge-success: oklch(0.42 0.09 155);
+    --badge-info: oklch(0.43 0.09 250);
+    --badge-warning: oklch(0.42 0.09 100);
+    --badge-critical: oklch(0.4 0.09 25);
+    --sidebar: oklch(0.17 0 0);
+    --sidebar-foreground: oklch(0.87 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.205 0 0);
+    --sidebar-accent: oklch(0.26 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 8%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer components {
+  /* Tabla estándar (patrón Orders): filas blancas con divisores finos, sin
+     texto en --table-foreground. Se aplica con
+     <Table className="data-table">. */
+  .data-table {
+    color: var(--table-foreground);
+  }
+  /* Encabezado con fondo propio y bordes superior e inferior (el inferior
+     va como sombra en el th para que acompañe al encabezado sticky) */
+  .data-table thead th {
+    background: var(--table-header);
+    border-top: 1px solid var(--border);
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+  /* Fila cancelada/archivada: texto tachado, badges intactos */
+  .data-table tr[data-cancelled] td:not(:has([data-slot="badge"])) {
+    text-decoration: line-through;
+  }
+
+  /* Encabezado fijo: el contenedor scrollea y el thead queda pegado arriba.
+     La card que lo envuelve define la altura (flex-1 min-h-0), de modo que
+     la paginación bajo la card siempre queda visible.
+     Se combina: <Table className="data-table table-sticky-header"> */
+  [data-slot="table-container"]:has(.table-sticky-header) {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .table-sticky-header thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--table-header, var(--card));
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+
+  /* Primera columna fija (selección + identificador) para scroll horizontal */
+  .table-sticky-col th:first-child,
+  .table-sticky-col td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    background: var(--card);
+  }
+  .table-sticky-col th:nth-child(2),
+  .table-sticky-col td:nth-child(2) {
+    position: sticky;
+    left: 2.75rem;
+    z-index: 1;
+    background: var(--card);
+    box-shadow: 6px 0 6px -6px oklch(0 0 0 / 0.2);
+  }
+  .table-sticky-col thead th:first-child,
+  .table-sticky-col thead th:nth-child(2) {
+    background: var(--table-header, var(--card));
+  }
+  /* Las celdas sticky del encabezado conservan la línea inferior */
+  .data-table.table-sticky-col thead th:first-child {
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+  .data-table.table-sticky-col thead th:nth-child(2) {
+    box-shadow:
+      inset 0 -1px 0 var(--border),
+      6px 0 6px -6px oklch(0 0 0 / 0.2);
+  }
+  .table-sticky-col thead th:first-child,
+  .table-sticky-col thead th:nth-child(2) {
+    z-index: 3;
+  }
+}
+
+/* ── Móvil: scroll de página, no anidado ───────────────────────────────────
+   En móvil la app scrollea como una página normal (ver app-layout). Las
+   tablas muestran todas sus filas en lugar de tener scroll vertical propio, y
+   el encabezado deja de ser fijo; el scroll horizontal (sticky-col) se
+   conserva para tablas anchas. */
+@media (max-width: 767px) {
+  [data-slot="table-container"]:has(.table-sticky-header) {
+    flex: none;
+    min-height: 0;
+    overflow-y: visible;
+  }
+  .table-sticky-header thead th {
+    position: static;
+  }
+  /* En móvil la columna fija (checkbox + identificador) ocuparía casi todo el
+     ancho y, al scrollear en horizontal, taparía el resto de la tabla. Se
+     desactiva el sticky: la tabla scrollea en horizontal de forma normal. */
+  .table-sticky-col th:first-child,
+  .table-sticky-col td:first-child,
+  .table-sticky-col th:nth-child(2),
+  .table-sticky-col td:nth-child(2) {
+    position: static;
+  }
+  .table-sticky-col td:first-child,
+  .table-sticky-col td:nth-child(2) {
+    box-shadow: none;
+  }
+  .data-table.table-sticky-col thead th:first-child,
+  .data-table.table-sticky-col thead th:nth-child(2) {
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+  /* Modales anclados arriba (no centrados): no quedan tapados por el teclado y
+     los diálogos altos se alcanzan completos. Acota la altura al viewport. */
+  [data-slot="dialog-content"] {
+    top: 1rem;
+    --tw-translate-y: 0;
+    translate: var(--tw-translate-x) 0;
+    max-height: calc(100svh - 2rem);
+  }
+}
+
+/* ── Color de acento configurable ──────────────────────────────────────────
+   Se activa con data-accent en <html>. Sin el atributo, se usa el primary
+   neutral por defecto. Cada acento define primary + foreground + ring en
+   claro y oscuro. El provider (accent-provider.tsx) y Apariencia lo cambian. */
+:root[data-accent="azul"] {
+  --primary: oklch(0.546 0.2 262);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.6 0.18 262);
+}
+.dark[data-accent="azul"] {
+  --primary: oklch(0.62 0.19 260);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.62 0.19 260);
+}
+:root[data-accent="verde"] {
+  --primary: oklch(0.52 0.15 150);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.58 0.15 150);
+}
+.dark[data-accent="verde"] {
+  --primary: oklch(0.7 0.17 162);
+  --primary-foreground: oklch(0.205 0 0);
+  --ring: oklch(0.7 0.17 162);
+}
+:root[data-accent="violeta"] {
+  --primary: oklch(0.51 0.23 277);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.58 0.2 277);
+}
+.dark[data-accent="violeta"] {
+  --primary: oklch(0.62 0.2 277);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.62 0.2 277);
+}
+:root[data-accent="rosa"] {
+  --primary: oklch(0.58 0.22 15);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.63 0.2 15);
+}
+.dark[data-accent="rosa"] {
+  --primary: oklch(0.65 0.2 15);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.65 0.2 15);
+}
+:root[data-accent="naranja"] {
+  --primary: oklch(0.65 0.18 50);
+  --primary-foreground: oklch(0.205 0 0);
+  --ring: oklch(0.7 0.17 50);
+}
+.dark[data-accent="naranja"] {
+  --primary: oklch(0.72 0.17 55);
+  --primary-foreground: oklch(0.205 0 0);
+  --ring: oklch(0.72 0.17 55);
+}
+:root[data-accent="ambar"] {
+  --primary: oklch(0.76 0.16 85);
+  --primary-foreground: oklch(0.205 0 0);
+  --ring: oklch(0.8 0.15 85);
+}
+.dark[data-accent="ambar"] {
+  --primary: oklch(0.82 0.16 85);
+  --primary-foreground: oklch(0.205 0 0);
+  --ring: oklch(0.82 0.16 85);
+}
+
+/* ── Color de la barra de navegación (sidebar) ─────────────────────────────
+   Se activa con data-nav en <html>. Sin el atributo se usa el sidebar oscuro
+   neutral por defecto. El sidebar es oscuro en claro y oscuro, por eso basta
+   un bloque por color. Lo cambian el provider (nav-color-provider.tsx) y
+   Apariencia; desde código puedes fijar data-nav="azul" en <html>. */
+:root[data-nav="pizarra"] {
+  --sidebar: oklch(0.24 0.02 250);
+  --sidebar-foreground: oklch(0.88 0.01 250);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.24 0.02 250);
+  --sidebar-accent: oklch(0.32 0.025 250);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.6 0.05 250);
+}
+:root[data-nav="azul"] {
+  --sidebar: oklch(0.27 0.06 255);
+  --sidebar-foreground: oklch(0.9 0.03 255);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.27 0.06 255);
+  --sidebar-accent: oklch(0.35 0.07 255);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.62 0.13 255);
+}
+:root[data-nav="verde"] {
+  --sidebar: oklch(0.26 0.05 160);
+  --sidebar-foreground: oklch(0.9 0.03 160);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.26 0.05 160);
+  --sidebar-accent: oklch(0.34 0.06 160);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.6 0.12 160);
+}
+:root[data-nav="violeta"] {
+  --sidebar: oklch(0.26 0.07 285);
+  --sidebar-foreground: oklch(0.9 0.03 285);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.26 0.07 285);
+  --sidebar-accent: oklch(0.34 0.08 285);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.62 0.14 285);
+}
+:root[data-nav="vino"] {
+  --sidebar: oklch(0.27 0.07 20);
+  --sidebar-foreground: oklch(0.9 0.03 20);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.27 0.07 20);
+  --sidebar-accent: oklch(0.35 0.08 20);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.62 0.14 20);
+}
+
+/* ── Armazón tipo app en móvil ──────────────────────────────────────────────
+   Alto de la barra superior fija y de la barra de pestañas inferior, para que
+   lo que se pega a los bordes (filtros de tabla sticky, barras de total) las
+   respete. Solo valen dentro de un layout con .app-shell y en móvil; en el
+   resto son 0. */
+:root {
+  --app-top: 0px;
+  --app-bottom: 0px;
+}
+@media (width < 48rem) {
+  :root:has(.app-shell) {
+    --app-top: calc(3.5rem + env(safe-area-inset-top));
+    --app-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    /* Escala global del sistema: equivale a la vista al 90% del navegador.
+       Todo lo definido en rem (texto, espaciado, iconos) escala junto.
+       Se puede anular con --wds-root-font-size (p. ej. 100%). */
+    font-size: var(--wds-root-font-size, 90%);
+    }
+  /* Cursor pointer en todo elemento interactivo habilitado */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [role="tab"],
+  [role="checkbox"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  [role="combobox"],
+  label[for],
+  a {
+    cursor: pointer;
+    }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    }
+}

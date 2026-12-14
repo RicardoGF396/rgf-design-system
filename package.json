@@ -1,0 +1,19 @@
+{
+  "name": "rgf-ds-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/docs",
+    "storybook": "npm run storybook -w apps/docs",
+    "build": "npm run build -w packages/ui && npm run build -w apps/docs",
+    "build:ui": "npm run build -w packages/ui",
+    "build:docs": "npm run build -w apps/docs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,css,md}\""
+  }
+}

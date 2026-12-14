@@ -1,0 +1,12 @@
+node_modules
+dist
+storybook-static
+*.tsbuildinfo
+.DS_Store
+.vercel
+*.log
+.env*
+!.env.example
+.codegraph
+# Historias de Storybook generadas desde src/examples (npm run stories)
+apps/docs/src/stories/components

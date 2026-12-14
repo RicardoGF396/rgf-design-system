@@ -1,0 +1,5 @@
+/* Tipografías del sistema, auto-hospedadas (sin CDN): Inter para texto e
+   Inter Display para títulos. Opcional: impórtalo antes del tema.
+     @import "rgf-ds/fonts.css"; */
+@import "inter-ui/inter-latin.css";
+@import "inter-ui/inter-display-latin.css";

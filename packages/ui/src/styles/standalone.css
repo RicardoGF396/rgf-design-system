@@ -1,0 +1,7 @@
+/* Entrada para generar dist/styles.css: CSS ya compilado para apps que NO
+   usan Tailwind. Incluye el reset de Tailwind, los tokens y solo las
+   utilidades que usan los componentes. */
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "../components";
+@source "../patterns";

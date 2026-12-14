@@ -1,0 +1,89 @@
+{
+  "name": "rgf-ds",
+  "version": "0.3.0",
+  "description": "Design system RGF: componentes React accesibles (shadcn/ui sobre Base UI) con Tailwind CSS v4.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "import": "./dist/chart.js"
+    },
+    "./theme.css": "./dist/styles/theme.css",
+    "./styles.css": "./dist/styles/styles.css",
+    "./fonts.css": "./dist/styles/fonts.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.stories.tsx",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "react",
+    "design-system",
+    "ui",
+    "components",
+    "tailwindcss",
+    "shadcn",
+    "base-ui"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "recharts": "^3.8.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    },
+    "recharts": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "input-otp": "^1.5.0",
+    "inter-ui": "^4.1.1",
+    "react-day-picker": "^10.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.2",
+    "vite": "^8",
+    "recharts": "^3.8.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RicardoGF396/rgf-design-system.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://github.com/RicardoGF396/rgf-design-system/tree/main/packages/ui#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}

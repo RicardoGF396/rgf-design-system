@@ -1,0 +1,44 @@
+{
+  "name": "docs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "stories": "node scripts/generate-stories.ts",
+    "build": "npm run stories && tsc --noEmit && vite build && npm run build-storybook",
+    "build:site": "vite build",
+    "preview": "vite preview",
+    "typecheck": "npm run stories && tsc --noEmit",
+    "storybook": "npm run stories && storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build -o dist/storybook --quiet"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^6.0.0",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.59.0",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-hook-form": "^7.90.0",
+    "react-router-dom": "^7.18.0",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "rgf-ds": "*",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "storybook": "^11.0.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.2",
+    "vite": "^8"
+  }
+}

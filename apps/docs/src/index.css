@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "rgf-ds/fonts.css";
+@import "rgf-ds/theme.css";
+
+/* Clases del propio sitio de documentación */
+@source "./";
+
+/* ── Superficies del sitio ────────────────────────────────────────────────
+   El gris de --background es el fondo de un panel (app). El sitio de docs
+   usa su propia superficie blanca y un "canvas" para las vistas previas,
+   donde los componentes se ven en su contexto real. */
+:root {
+  --wds-root-font-size: 100%;
+  --site-bg: oklch(1 0 0);
+  --site-subtle: oklch(0.985 0 0);
+  --canvas: #f4f4f4;
+  --canvas-dot: oklch(0 0 0 / 0.07);
+}
+.dark {
+  --site-bg: oklch(0.13 0 0);
+  --site-subtle: oklch(0.16 0 0);
+  --canvas: oklch(0.165 0 0);
+  --canvas-dot: oklch(1 0 0 / 0.06);
+}
+
+@theme inline {
+  --color-site: var(--site-bg);
+  --color-site-subtle: var(--site-subtle);
+  --color-canvas: var(--canvas);
+}
+
+body {
+  background: var(--site-bg);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary) 18%, transparent);
+}
+
+@utility canvas-dots {
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@layer components {
+  .prose-docs > h2,
+  .prose-docs section > h2 {
+    @apply mt-14 mb-4 scroll-mt-24 font-heading text-xl font-semibold tracking-tight text-foreground;
+  }
+  .prose-docs h3 {
+    @apply mt-8 mb-2 scroll-mt-24 text-[0.95rem] font-semibold text-foreground;
+  }
+  .prose-docs p {
+    @apply my-3 leading-7 text-muted-foreground;
+  }
+  .prose-docs ul {
+    @apply my-4 ml-5 list-disc space-y-2 text-muted-foreground marker:text-foreground/30;
+  }
+  .prose-docs ol {
+    @apply my-4 ml-5 list-decimal space-y-2 text-muted-foreground;
+  }
+  .prose-docs li {
+    @apply leading-7;
+  }
+  .prose-docs :not(pre) > code {
+    @apply rounded-[0.3rem] border bg-site-subtle px-1.5 py-px font-mono text-[0.82em] text-foreground;
+  }
+  .prose-docs a:not([data-slot]) {
+    @apply font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground;
+  }
+}
