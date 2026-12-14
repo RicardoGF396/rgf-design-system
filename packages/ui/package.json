@@ -82,7 +82,7 @@
     "url": "git+https://github.com/RicardoGF396/rgf-design-system.git",
     "directory": "packages/ui"
   },
-  "homepage": "https://github.com/RicardoGF396/rgf-design-system/tree/main/packages/ui#readme",
+  "homepage": "https://rgf-design-system.vercel.app",
   "publishConfig": {
     "access": "public"
   }

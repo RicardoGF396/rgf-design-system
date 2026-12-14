@@ -3,6 +3,8 @@
 Design system de React: componentes accesibles (shadcn/ui sobre **Base UI**),
 tokens de diseño y patrones listos para producción, con **Tailwind CSS v4**.
 
+**Documentación y ejemplos:** [rgf-design-system.vercel.app](https://rgf-design-system.vercel.app)
+
 - 45+ componentes y patrones (DataTable, DatePicker, StatusPill…)
 - Modo claro / oscuro, acentos y color de navegación configurables
 - Tipado con TypeScript, ESM con tree-shaking, listo para Next.js (`"use client"`)

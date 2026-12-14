@@ -7,7 +7,7 @@ npm install rgf-ds
 ```
 
 - **Paquete:** [`rgf-ds` en npm](https://www.npmjs.com/package/rgf-ds) · guía de uso en [`packages/ui/README.md`](packages/ui/README.md)
-- **Novedades por versión:** página "Novedades" del sitio de documentación
+- **Documentación:** [rgf-design-system.vercel.app](https://rgf-design-system.vercel.app) · [Storybook](https://rgf-design-system.vercel.app/storybook/) · [Novedades](https://rgf-design-system.vercel.app/docs/novedades)
 
 ## Estructura
 
