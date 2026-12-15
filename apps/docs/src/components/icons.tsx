@@ -15,18 +15,16 @@ export function NpmIcon(props: React.ComponentProps<"svg">) {
   )
 }
 
+// Logo de ricardogf.com: el león en pixel art (public/logo.svg).
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect width="32" height="32" rx="8" className="fill-foreground" />
-      <path
-        d="M11 24V8h6.2a4.8 4.8 0 0 1 0 9.6H11m6 0 5 6.4"
-        fill="none"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="stroke-background"
-      />
-    </svg>
+    <img
+      src="/logo.svg"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={className}
+      style={{ imageRendering: "pixelated" }}
+    />
   )
 }

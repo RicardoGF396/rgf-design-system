@@ -75,8 +75,8 @@ export function HomePage() {
             Components for panels that feel right
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            A React design system with accessible components, tokens, patterns and a method to go from a real
-            problem to a shipped module.
+            A React design system with accessible components, tokens and production-ready patterns for building
+            panels.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button size="lg" nativeButton={false} render={<Link to="/docs/installation" />} className="h-10 px-5">
@@ -157,7 +157,8 @@ export function HomePage() {
         <CodeBlock code={usage} title="order-row.tsx" />
       </section>
 
-      {/* ── Method ── */}
+      {/* ── Method (hidden while site.showMethod is false) ── */}
+      {site.showMethod && (
       <section className="mx-auto max-w-6xl px-4 pt-28 md:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -186,6 +187,7 @@ export function HomePage() {
           ))}
         </ol>
       </section>
+      )}
 
       {/* ── Full pattern ── */}
       <section className="mx-auto max-w-6xl px-4 pt-28 md:px-6">

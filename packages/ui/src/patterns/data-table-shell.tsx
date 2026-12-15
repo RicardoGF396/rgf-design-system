@@ -292,9 +292,13 @@ export function DataTableShell<T>({
   const colSpan = visibleColumns.length + 2 + (rowActions ? 1 : 0)
 
   return (
-    <>
+    // Columna propia con gap: métricas y tabla no dependen de que la página
+    // ponga el espacio. flex-1 + min-h-0 para que la tabla siga llenando el
+    // alto disponible cuando la página es una columna flex.
+    <div data-slot="data-table-shell" className="flex min-h-0 flex-col gap-4 md:flex-1">
       {/* Métricas del periodo: card segmentada con chip, label punteado y spark.
           En móvil la franja se desplaza horizontalmente (tiles con ancho mínimo). */}
+      {metrics.length > 0 && (
       <Card className="flex-row items-stretch gap-0 overflow-x-auto py-0">
         {metrics.map((metric, index) => (
           <div
@@ -321,6 +325,7 @@ export function DataTableShell<T>({
           </div>
         ))}
       </Card>
+      )}
 
       {/* Card única: filtro integrado + tabla; la paginación queda visible.
           En móvil la card no recorta (overflow-visible) para que la barra de
@@ -659,6 +664,6 @@ export function DataTableShell<T>({
           </div>
         </div>
       </Card>
-    </>
+    </div>
   )
 }

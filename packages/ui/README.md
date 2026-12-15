@@ -8,7 +8,6 @@ production-ready patterns, with **Tailwind CSS v4**.
 - 45+ components and patterns (DataTable, DatePicker, StatusPill…)
 - Light / dark mode, configurable accents and navigation color
 - Typed with TypeScript, tree-shakeable ESM, ready for Next.js (`"use client"`)
-- Comes with a method to go from a real problem to a shipped module: [rgf-method](https://rgf-design-system.vercel.app/method)
 
 ## Installation
 

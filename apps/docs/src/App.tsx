@@ -10,6 +10,7 @@ import { LocalizationPage } from "./pages/localization"
 import { ComponentPage } from "./pages/component"
 import { ComponentsIndexPage } from "./pages/components-index"
 import { ChangelogPage } from "./pages/changelog"
+import { site } from "./lib/site"
 import { MethodOverviewPage, MethodProblemPage, MethodRequirementsPage, MethodSolutionPage } from "./pages/method"
 
 function ScrollToTop() {
@@ -39,10 +40,16 @@ export function App() {
           <Route path="/docs/localization" element={<LocalizationPage />} />
           <Route path="/docs/tokens" element={<TokensPage />} />
           <Route path="/docs/changelog" element={<ChangelogPage />} />
-          <Route path="/method" element={<MethodOverviewPage />} />
-          <Route path="/method/problem" element={<MethodProblemPage />} />
-          <Route path="/method/solution" element={<MethodSolutionPage />} />
-          <Route path="/method/requirements" element={<MethodRequirementsPage />} />
+          {site.showMethod ? (
+            <>
+              <Route path="/method" element={<MethodOverviewPage />} />
+              <Route path="/method/problem" element={<MethodProblemPage />} />
+              <Route path="/method/solution" element={<MethodSolutionPage />} />
+              <Route path="/method/requirements" element={<MethodRequirementsPage />} />
+            </>
+          ) : (
+            <Route path="/method/*" element={<Navigate to="/" replace />} />
+          )}
           <Route path="/components" element={<ComponentsIndexPage />} />
           <Route path="/components/:slug" element={<ComponentPage />} />
         </Route>

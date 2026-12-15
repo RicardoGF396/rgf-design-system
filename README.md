@@ -1,20 +1,20 @@
 # RGF DS
 
-A React design system: accessible components, tokens and patterns for building panels, plus a method to go from a real problem to a shipped module. Built with React 19, Base UI and Tailwind CSS v4.
+A React design system: accessible components, tokens and patterns for building panels. Built with React 19, Base UI and Tailwind CSS v4.
 
 ```bash
 npm install rgf-ds
 ```
 
 - **Package:** [`rgf-ds` on npm](https://www.npmjs.com/package/rgf-ds) · usage guide in [`packages/ui/README.md`](packages/ui/README.md)
-- **Docs:** [rgf-design-system.vercel.app](https://rgf-design-system.vercel.app) · [Method](https://rgf-design-system.vercel.app/method) · [Storybook](https://rgf-design-system.vercel.app/storybook/) · [Changelog](https://rgf-design-system.vercel.app/docs/changelog)
+- **Docs:** [rgf-design-system.vercel.app](https://rgf-design-system.vercel.app) · [Storybook](https://rgf-design-system.vercel.app/storybook/) · [Changelog](https://rgf-design-system.vercel.app/docs/changelog)
 
 ## Structure
 
 | Folder | What it is |
 |---|---|
 | `packages/ui` | The library published to npm (`rgf-ds`). |
-| `packages/method` | The RGF method (`rgf-method`): templates, module spec and CLI. |
+| `packages/method` | The RGF method (`rgf-method`), in progress and hidden from the site. |
 | `apps/docs` | The docs site and Storybook. It consumes the library like any app would. |
 
 ## Development

@@ -15,6 +15,7 @@ import {
 
 import { categories, docs } from "../lib/docs-data"
 import { methodSteps } from "../lib/method"
+import { site } from "../lib/site"
 import { guides } from "../lib/nav"
 
 // Global search (⌘K): guides and components. Uses the system's own
@@ -62,6 +63,7 @@ export function SearchCommand({ className }: { className?: string }) {
         <CommandInput placeholder="Search a component or guide…" />
         <CommandList className="max-h-96">
           <CommandEmpty>Sin resultados.</CommandEmpty>
+          {site.showMethod && (
           <CommandGroup heading="Method">
             <CommandItem value="The RGF method" keywords={["method", "process", "overview"]} onSelect={() => go("/method")}>
               <Workflow />
@@ -78,6 +80,7 @@ export function SearchCommand({ className }: { className?: string }) {
                 </CommandItem>
               ))}
           </CommandGroup>
+          )}
           <CommandGroup heading="Guides">
             {guides.map((g) => (
               <CommandItem key={g.to} value={g.label} keywords={[g.description]} onSelect={() => go(g.to)}>

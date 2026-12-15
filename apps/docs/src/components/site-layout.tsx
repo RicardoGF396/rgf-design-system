@@ -4,6 +4,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, cn } from "rgf-ds"
 
 import { categories, docs } from "../lib/docs-data"
 import { methodNav } from "../lib/method"
+import { site } from "../lib/site"
 import { guides } from "../lib/nav"
 import { Logo, SiteHeader } from "./site-header"
 
@@ -16,6 +17,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 function SideNav() {
   return (
     <nav className="space-y-7 pb-12">
+      {site.showMethod && (
       <div>
         <p className="eyebrow mb-2.5">Method</p>
         <div className="border-l">
@@ -26,6 +28,7 @@ function SideNav() {
           ))}
         </div>
       </div>
+      )}
       <div>
         <p className="eyebrow mb-2.5">Get started</p>
         <div className="border-l">
