@@ -2,7 +2,7 @@
 export const site = {
   name: "RGF DS",
   packageName: "rgf-ds",
-  version: "0.4.0",
+  version: "0.4.1",
   github: "https://github.com/RicardoGF396/rgf-design-system",
   npm: "https://www.npmjs.com/package/rgf-ds",
   // Storybook is published next to the site, at /storybook/

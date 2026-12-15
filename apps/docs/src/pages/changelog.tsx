@@ -11,6 +11,10 @@ function Md({ text }: { text: string }) {
   return <>{parts.map((p, i) => (p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p))}</>
 }
 
+const v041 = [
+  "DataTableShell adds a 16px gap between the metrics and the table by itself, and skips the metrics card when `metrics` is empty.",
+]
+
 const v040 = [
   "Localization: `LocaleProvider` sets the language of every built-in text (labels, aria-labels, placeholders), date formats and calendars. English by default, Spanish built in (`locale=\"es\"`), and any other language with a `Messages` object.",
   "`useLocale()` gives your own screens the same messages and date formatters (`formatDate`, `formatRange`).",
@@ -67,6 +71,8 @@ export function ChangelogPage() {
   return (
     <DocPage>
       <PageHeader eyebrow={`v${site.version}`} title="Changelog" description="What changed in each version of RGF DS." />
+      <h2>v0.4.1</h2>
+      <ul>{v041.map((g) => <li key={g}><Md text={g} /></li>)}</ul>
       <h2>v0.4.0</h2>
       <ul>{v040.map((g) => <li key={g}><Md text={g} /></li>)}</ul>
       <h3>Upgrading from 0.3</h3>

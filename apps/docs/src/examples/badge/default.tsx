@@ -5,7 +5,7 @@ export default function BadgeDemo() {
     <div className="flex flex-wrap gap-2">
       <Badge>New</Badge>
       <Badge variant="secondary">Draft</Badge>
-      <Badge variant="outline">v0.4.0</Badge>
+      <Badge variant="outline">v0.4.1</Badge>
       <Badge variant="destructive">Overdue</Badge>
     </div>
   )

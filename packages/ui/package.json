@@ -1,6 +1,6 @@
 {
   "name": "rgf-ds",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Design system RGF: componentes React accesibles (shadcn/ui sobre Base UI) con Tailwind CSS v4.",
   "license": "MIT",
   "type": "module",
