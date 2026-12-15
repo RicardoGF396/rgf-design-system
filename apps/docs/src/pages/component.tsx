@@ -104,7 +104,7 @@ export function ComponentPage() {
         </>
       )}
 
-      <nav className="mt-16 grid gap-3 sm:grid-cols-2">
+      <nav className="not-prose mt-16 grid gap-3 sm:grid-cols-2">
         {prev ? (
           <Link
             to={`/components/${prev.slug}`}
