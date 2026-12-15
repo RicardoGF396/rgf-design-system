@@ -13,11 +13,12 @@
   --wds-root-font-size: 100%;
   --site-bg: oklch(1 0 0);
   --site-subtle: oklch(0.985 0 0);
-  --canvas: #f4f4f4;
-  --canvas-dot: oklch(0 0 0 / 0.07);
+  --canvas: oklch(0.985 0 0);
+  /* Marco de previews y bloques de código: el panel va incrustado dentro. */
+  --frame: oklch(1 0 0);
 
   /* Code blocks (light theme) */
-  --code-bg: oklch(0.985 0 0);
+  --code-bg: oklch(0.975 0 0);
   --code-plain: #24292f;
   --code-comment: #6e7781;
   --code-keyword: #cf222e;
@@ -31,13 +32,13 @@
   --code-punctuation: #57606a;
 }
 .dark {
-  --site-bg: oklch(0.13 0 0);
+  --site-bg: #060607;
   --site-subtle: oklch(0.16 0 0);
-  --canvas: oklch(0.165 0 0);
-  --canvas-dot: oklch(1 0 0 / 0.06);
+  --canvas: oklch(0.215 0 0);
+  --frame: oklch(0.17 0 0);
 
   /* Code blocks (dark theme) */
-  --code-bg: oklch(0.17 0 0);
+  --code-bg: oklch(0.2 0 0);
   --code-plain: #d4d4d8;
   --code-comment: #7f848e;
   --code-keyword: #c678dd;
@@ -56,6 +57,7 @@
   --color-site-subtle: var(--site-subtle);
   --color-canvas: var(--canvas);
   --color-code: var(--code-bg);
+  --color-frame: var(--frame);
 }
 
 body {
@@ -68,16 +70,26 @@ body {
   background: color-mix(in oklch, var(--primary) 18%, transparent);
 }
 
-@utility canvas-dots {
-  background-color: var(--canvas);
-  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
-  background-size: 14px 14px;
+/* Marco con relieve (utilidad `raised` de rgf-ds) y panel incrustado:
+   la cabecera va sobre el marco y el contenido en un panel con su propio
+   borde y radio, separado 4px del marco. */
+@utility frame {
+  @apply raised rounded-2xl border bg-frame p-1;
+  --shade: transparent;
+}
+.dark .frame {
+  --gloss: oklch(1 0 0 / 0.03);
+}
+
+@utility frame-panel {
+  @apply overflow-hidden rounded-xl border;
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }

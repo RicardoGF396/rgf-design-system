@@ -62,23 +62,8 @@ export function CodeBlock({
   bare?: boolean
 }) {
   const Icon = language === "bash" ? Terminal : FileCode2
-  const showHeader = !bare
-  return (
-    <div
-      className={cn(
-        "group/code relative overflow-hidden rounded-xl border bg-code text-[var(--code-plain)]",
-        className
-      )}
-    >
-      {showHeader && (
-        <div className="flex h-10 items-center gap-2 border-b pr-1.5 pl-4 text-xs text-muted-foreground">
-          <Icon className="size-3.5" />
-          <span className="font-mono">{title ?? labels[language] ?? language}</span>
-          <CopyButton value={code.trimEnd()} className="ml-auto" />
-        </div>
-      )}
-      {!showHeader && <CopyButton value={code.trimEnd()} className="absolute top-2 right-2 z-10" />}
-      <Highlight code={code.trimEnd()} language={language} theme={theme}>
+  const body = (
+    <Highlight code={code.trimEnd()} language={language} theme={theme}>
         {({ tokens, getLineProps, getTokenProps }) => (
           <pre className={cn("max-h-[32rem] overflow-auto px-4 py-3.5 font-mono text-[0.8rem] leading-6", bare && "pr-12")}>
             {tokens.map((line, i) => (
@@ -90,7 +75,29 @@ export function CodeBlock({
             ))}
           </pre>
         )}
-      </Highlight>
+    </Highlight>
+  )
+
+  // Sin cabecera: solo el panel (p. ej. dentro de ComponentPreview, que ya
+  // pone el marco), con el botón de copiar flotando.
+  if (bare) {
+    return (
+      <div className={cn("group/code relative bg-code text-[var(--code-plain)]", className)}>
+        <CopyButton value={code.trimEnd()} className="absolute top-2 right-2 z-10" />
+        {body}
+      </div>
+    )
+  }
+
+  // Marco con la cabecera encima y el código en un panel incrustado.
+  return (
+    <div className={cn("group/code frame not-prose", className)}>
+      <div className="flex h-9 items-center gap-2 pr-0.5 pl-3 text-xs text-muted-foreground">
+        <Icon className="size-3.5" />
+        <span>{title ?? labels[language] ?? language}</span>
+        <CopyButton value={code.trimEnd()} className="ml-auto" />
+      </div>
+      <div className="frame-panel bg-code text-[var(--code-plain)]">{body}</div>
     </div>
   )
 }

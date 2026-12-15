@@ -344,7 +344,7 @@ export function DataTableShell<T>({
             >
               <SelectTrigger
                 aria-label={msg.dataTable.filter}
-                className="relative h-11 w-auto gap-0 border-0 bg-transparent px-2.5 shadow-none focus-visible:ring-0 [&>svg:last-child]:hidden dark:bg-transparent"
+                className="flat relative h-11 w-auto gap-0 border-0 bg-transparent px-2.5 shadow-none focus-visible:ring-0 [&>svg:last-child]:hidden dark:bg-transparent"
               >
                 {/* Sin filtro, solo el ícono. */}
                 <Filter
@@ -379,7 +379,7 @@ export function DataTableShell<T>({
             <Search className="size-4 shrink-0 text-muted-foreground" />
             <Input
               placeholder={searchPlaceholder ?? msg.dataTable.search}
-              className="h-11 flex-1 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
+              className="flat h-11 flex-1 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
               value={search}
               onChange={(event) => {
                 setSearch(event.target.value)

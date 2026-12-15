@@ -47,7 +47,7 @@ export function PeriodFilter({
       <SelectTrigger
         size="sm"
         className={cn(
-          "w-auto gap-1.5 border-0 bg-transparent font-medium text-foreground shadow-none focus-visible:ring-0 dark:bg-transparent",
+          "flat w-auto gap-1.5 border-0 bg-transparent font-medium text-foreground shadow-none focus-visible:ring-0 dark:bg-transparent",
           className
         )}
       >

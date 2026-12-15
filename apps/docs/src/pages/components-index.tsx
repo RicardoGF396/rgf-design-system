@@ -20,7 +20,7 @@ export function ComponentsIndexPage() {
             <section key={cat}>
               <div className="mb-4 flex items-baseline gap-3">
                 <h2 className="font-heading text-lg font-semibold tracking-tight">{cat}</h2>
-                <span className="font-mono text-xs text-muted-foreground">{items.length}</span>
+                <span className="text-xs text-muted-foreground tabular-nums">{items.length}</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((d) => (

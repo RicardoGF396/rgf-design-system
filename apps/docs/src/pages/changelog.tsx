@@ -11,6 +11,13 @@ function Md({ text }: { text: string }) {
   return <>{parts.map((p, i) => (p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p))}</>
 }
 
+const v050 = [
+  "New `raised` utility: a subtle vertical gradient, a light inner highlight on the top edge and a short drop shadow. Buttons (primary, secondary, outline) and Card use it. Tune it per theme with `--raised-gloss`, `--raised-shade`, `--raised-highlight` and `--raised-drop`, or per component with `--gloss`, `--shade`, `--highlight` and `--drop`. `flat` turns it off.",
+  "Fields (Input, Textarea, Select, InputGroup, Checkbox, Radio, InputOTP) have a solid background, the new `--field` token, instead of a translucent one, so they no longer show what is behind them. They get a 1px border and a very soft shadow.",
+  "Button reduces the padding on the icon side automatically when it has an icon and a label, with no `data-icon` needed.",
+  "Dark theme background is now `#060607`.",
+]
+
 const v041 = [
   "DataTableShell adds a 16px gap between the metrics and the table by itself, and skips the metrics card when `metrics` is empty.",
 ]
@@ -71,6 +78,8 @@ export function ChangelogPage() {
   return (
     <DocPage>
       <PageHeader eyebrow={`v${site.version}`} title="Changelog" description="What changed in each version of RGF DS." />
+      <h2>v0.5.0</h2>
+      <ul>{v050.map((g) => <li key={g}><Md text={g} /></li>)}</ul>
       <h2>v0.4.1</h2>
       <ul>{v041.map((g) => <li key={g}><Md text={g} /></li>)}</ul>
       <h2>v0.4.0</h2>

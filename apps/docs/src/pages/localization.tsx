@@ -69,8 +69,8 @@ export function LocalizationPage() {
 
       <h2>Try it</h2>
       <p>These are the real components. Switch the locale: every built-in text, date format and calendar changes.</p>
-      <div className="not-prose my-5 overflow-hidden rounded-xl border">
-        <div className="flex items-center gap-1 border-b bg-site-subtle px-2 py-1.5">
+      <div className="frame not-prose my-5">
+        <div className="flex items-center gap-1 px-1 pt-0.5 pb-1.5">
           {(["en", "es"] as const).map((l) => (
             <Button key={l} size="sm" variant={locale === l ? "secondary" : "ghost"} onClick={() => setLocale(l)}>
               {l === "en" ? "English" : "Español"}
@@ -78,7 +78,7 @@ export function LocalizationPage() {
           ))}
           <code className="ml-auto pr-2 font-mono text-xs text-muted-foreground">{`locale="${locale}"`}</code>
         </div>
-        <div className="canvas-dots p-6">
+        <div className="frame-panel bg-canvas p-6">
           <LocaleProvider locale={locale}>
             <LocaleDemo />
           </LocaleProvider>

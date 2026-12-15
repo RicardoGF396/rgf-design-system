@@ -94,7 +94,7 @@ export function HomePage() {
 
       {/* ── Live component mosaic ── */}
       <section className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="canvas-dots rounded-2xl border p-3 md:p-4">
+        <div className="bg-canvas rounded-2xl border p-3 md:p-4">
           <div className="grid gap-3 md:grid-cols-6 md:gap-4">
             <Demo slug="card" className="md:col-span-2" />
             <Demo slug="chart" className="md:col-span-4" />
