@@ -53,7 +53,7 @@ export function SearchCommand({ className }: { className?: string }) {
       >
         <Search className="size-3.5" />
         {/* On mobile only the icon shows. */}
-        <span className="hidden flex-1 text-left md:block">Buscar…</span>
+        <span className="hidden flex-1 text-left md:block">Search…</span>
         <KbdGroup className="hidden md:inline-flex">
           <Kbd>⌘</Kbd>
           <Kbd>K</Kbd>
@@ -62,7 +62,7 @@ export function SearchCommand({ className }: { className?: string }) {
       <CommandDialog open={open} onOpenChange={setOpen} title="Search the docs" className="sm:max-w-lg" commandProps={{ filter }}>
         <CommandInput placeholder="Search a component or guide…" />
         <CommandList className="max-h-96">
-          <CommandEmpty>Sin resultados.</CommandEmpty>
+          <CommandEmpty>No results.</CommandEmpty>
           {site.showMethod && (
           <CommandGroup heading="Method">
             <CommandItem value="The RGF method" keywords={["method", "process", "overview"]} onSelect={() => go("/method")}>

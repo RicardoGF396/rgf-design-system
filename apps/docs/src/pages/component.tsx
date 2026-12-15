@@ -15,6 +15,9 @@ function Md({ text }: { text: string }) {
   return <>{parts.map((p, i) => (p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p))}</>
 }
 
+const pagerPill =
+  "group inline-flex h-10 items-center gap-2.5 rounded-full bg-secondary px-5 text-[0.95rem] font-medium text-secondary-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-foreground/12 dark:hover:bg-foreground/16"
+
 export function ComponentPage() {
   const { slug = "" } = useParams()
   const entry = docsBySlug[slug]
@@ -104,31 +107,20 @@ export function ComponentPage() {
         </>
       )}
 
-      <nav className="not-prose mt-16 grid gap-3 sm:grid-cols-2">
+      {/* Cambio de página: píldoras sólidas con el nombre y la flecha. */}
+      <nav className="not-prose mt-16 flex items-center justify-between gap-3">
         {prev ? (
-          <Link
-            to={`/components/${prev.slug}`}
-            className="group rounded-xl border p-4 transition-colors hover:border-foreground/25 hover:bg-site-subtle"
-          >
-            <span className="flex items-center gap-1 text-xs text-muted-foreground">
-              <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
-              Previous
-            </span>
-            <span className="mt-1 block font-medium">{prev.name}</span>
+          <Link to={`/components/${prev.slug}`} aria-label={`Previous: ${prev.name}`} className={pagerPill}>
+            <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" />
+            {prev.name}
           </Link>
         ) : (
           <span />
         )}
         {next && (
-          <Link
-            to={`/components/${next.slug}`}
-            className="group rounded-xl border p-4 text-right transition-colors hover:border-foreground/25 hover:bg-site-subtle"
-          >
-            <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-              Next
-              <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-            </span>
-            <span className="mt-1 block font-medium">{next.name}</span>
+          <Link to={`/components/${next.slug}`} aria-label={`Next: ${next.name}`} className={pagerPill}>
+            {next.name}
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         )}
       </nav>
